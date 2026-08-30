@@ -44,6 +44,7 @@ export function Hero() {
   const glowRef     = useRef<HTMLDivElement>(null)
   const statsRef    = useRef<HTMLDivElement>(null)
   const sectionRef  = useRef<HTMLElement>(null)
+  const contentRef  = useRef<HTMLDivElement>(null)
 
   // ── Mouse parallax on orb — use quickSetter to avoid creating a tween per event
   useEffect(() => {
@@ -92,11 +93,13 @@ export function Hero() {
     const section = sectionRef.current
     const orb     = orbRef.current
     const glow    = glowRef.current
+    const content = contentRef.current
     const ownedSTs: ScrollTrigger[] = []
 
     const tweens = [
-      orb  && gsap.to(orb,  { y: 120,  ease: 'none', scrollTrigger: { trigger: section!, start: 'top top', end: 'bottom top', scrub: 1 } }),
-      glow && gsap.to(glow, { y: -60, ease: 'none', scrollTrigger: { trigger: section!, start: 'top top', end: 'bottom top', scrub: 1.5 } }),
+      orb     && gsap.to(orb,     { y: 120, ease: 'none', scrollTrigger: { trigger: section!, start: 'top top', end: 'bottom top', scrub: 1 } }),
+      glow    && gsap.to(glow,    { y: -60, ease: 'none', scrollTrigger: { trigger: section!, start: 'top top', end: 'bottom top', scrub: 1.5 } }),
+      content && gsap.to(content, { y: 150, opacity: 0, scale: 0.95, ease: 'none', scrollTrigger: { trigger: section!, start: 'top top', end: 'bottom top', scrub: true } }),
     ].filter(Boolean)
 
     tweens.forEach((t) => {
@@ -144,7 +147,7 @@ export function Hero() {
         <div className={styles.orbRing} />
       </div>
 
-      <div className={`container ${styles.content}`}>
+      <div ref={contentRef} className={`container ${styles.content}`}>
         <motion.p
           className={`text-label ${styles.label}`}
           initial={{ opacity: 0, y: 16 }}

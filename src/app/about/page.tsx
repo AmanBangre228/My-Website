@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import { ThemeController } from '@/components/ui/ThemeController'
 import { Reveal } from '@/components/ui/Reveal'
 import { ScrollSection } from '@/components/ui/ScrollSection'
+import { ScrollParallax } from '@/components/ui/ScrollParallax'
 import styles from './page.module.css'
 
 
@@ -26,15 +27,17 @@ export default function AboutPage() {
           <Reveal y={20} once>
             <p className={`text-label ${styles.label}`}>About Aman</p>
           </Reveal>
-          <h1 id="about-page-heading" className={`text-display ${styles.headline}`}>
-            {/* Each word wrapped in Reveal for staggered entrance */}
-            <Reveal y={80} delay={0.05} once as="span" className={styles.displayLine}>
-              I Build
-            </Reveal>
-            <Reveal y={80} delay={0.15} once as="span" className={styles.displayLine}>
-              What I Believe In.
-            </Reveal>
-          </h1>
+          <ScrollParallax speed={0.4} yOffset={80}>
+            <h1 id="about-page-heading" className={`text-display ${styles.headline}`}>
+              {/* Each word wrapped in Reveal for staggered entrance */}
+              <Reveal y={80} delay={0.05} once as="span" className={styles.displayLine}>
+                I Build
+              </Reveal>
+              <Reveal y={80} delay={0.15} once as="span" className={styles.displayLine}>
+                What I Believe In.
+              </Reveal>
+            </h1>
+          </ScrollParallax>
         </div>
       </section>
 
@@ -52,11 +55,13 @@ export default function AboutPage() {
             <p className={`text-label ${styles.storyLabel}`}>My Story</p>
           </Reveal>
           <div className={styles.storyRight}>
-            <Reveal y={40}>
-              <p className={`text-h3 ${styles.storyPull}`}>
-                I’ve always been drawn to things that don’t exist yet.
-              </p>
-            </Reveal>
+            <ScrollParallax speed={0.2} yOffset={40}>
+              <Reveal y={40}>
+                <p className={`text-h3 ${styles.storyPull}`}>
+                  I’ve always been drawn to things that don’t exist yet.
+                </p>
+              </Reveal>
+            </ScrollParallax>
             <Reveal y={30} delay={0.1}>
               <p className={`text-body-lg ${styles.storyBody}`}>
                 I’m interested in understanding how things work, imagining how they could work differently, and eventually trying to build them. My interests move between engineering, space, sustainability, technology, and whatever else sparks curiosity.

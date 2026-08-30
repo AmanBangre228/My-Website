@@ -51,33 +51,22 @@
   width: 100%;
 }
 
-/* ── Route number — spaced label above the name ─────────────────────────── */
-.routeNum {
-  font-family: var(--font-body);
-  font-size: clamp(0.6rem, 1vw, 0.8rem);
-  font-weight: 500;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  opacity: 0;
-  white-space: nowrap;
-}
-
 /* ── Route name — GIANT Sdasian-WyDon, viewport-filling ─────────────────── */
 .routeName {
   font-family: 'Sdasian-WyDon', var(--font-display), sans-serif;
-  /* Scale from 5rem on mobile to nearly full-width on desktop */
-  font-size: clamp(5rem, 16vw, 18rem);
+  /* Scale from 4rem on mobile to 14vw on desktop, keeping it slightly smaller to avoid viewport overflow */
+  font-size: clamp(4rem, 14vw, 15rem);
   font-weight: 800;
   font-style: italic;
   letter-spacing: -0.04em;
   text-transform: uppercase;
   text-align: center;
-  line-height: 0.82;
+  line-height: 0.9;
   opacity: 0;
   white-space: nowrap;
-  /* Ensure the giant text doesn't overflow and cause scroll */
-  overflow: hidden;
+  /* Removed overflow: hidden because italic fonts often clip when constrained */
   max-width: 100vw;
+  padding-inline: 2rem;
 }
 
 /* ── Page content ────────────────────────────────────────────────────────── */
