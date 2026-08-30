@@ -4,13 +4,13 @@ const nextConfig: NextConfig = {
   // Strict mode catches common bugs early — keep it on during development
   reactStrictMode: true,
 
-  // Enable static export for GitHub Pages
-  output: 'export',
+  // Removing static export to support Vercel Server Actions
+  // output: 'export',
 
   // Allow importing GLSL shader files as strings (Stage 6)
   // (No special config needed for .glsl with a webpack rule — add when needed)
 
-  // Image optimization: built-in image optimization API is not supported with static exports
+  // Image optimization: you can re-enable this if you remove static export
   images: {
     unoptimized: true,
   },

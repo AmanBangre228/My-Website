@@ -39,9 +39,10 @@ export function Reveal({
   ease,
   once     = false,
   className,
-  as: Tag  = 'div',
+  as       = 'div',
 }: RevealProps) {
   const ref = useScrollReveal<HTMLDivElement>({ y, x, delay, duration, ease, once })
+  const Tag: any = as
 
   return <Tag ref={ref} className={className}>{children}</Tag>
 }
