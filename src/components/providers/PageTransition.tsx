@@ -1,15 +1,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // PageTransition — Cinematic route-change animation
 //
-// Architecture:
-//  • A fixed overlay panel sits above all content at z-index 200.
-//  • On navigation: panel sweeps DOWN (enters from top, covers screen)
-//    in the current page's accent color.
-//  • New page mounts behind the panel.
-//  • Panel then sweeps UP (exits through bottom), revealing the new page.
-//
-// This wraps {children} in the root layout.
-// It is a Client Component because it reads pathname and manages animation state.
+// Design:
+//  • Two-panel wipe: accent-color overlay splits into top + bottom strips
+//  • Route number ticks up (01 → 02 → 03 → 04) on the overlay
+//  • Route name slams in with Sdasian-WyDon, then slams out
+//  • Panels retract opposite directions revealing the new page
 // ─────────────────────────────────────────────────────────────────────────────
 'use client'
 
@@ -19,7 +15,6 @@ import { gsap } from 'gsap'
 import { useTheme } from '@/components/providers/ThemeProvider'
 import styles from './PageTransition.module.css'
 
-// Map each route to its theme color for the overlay
 const ROUTE_COLORS: Record<string, string> = {
   '/':        '#C8FF00',
   '/about':   '#FF2D78',
@@ -34,113 +29,102 @@ const ROUTE_NAMES: Record<string, string> = {
   '/contact': 'Contact',
 }
 
+const ROUTE_NUMS: Record<string, string> = {
+  '/':        '01',
+  '/about':   '02',
+  '/work':    '03',
+  '/contact': '04',
+}
+
 interface PageTransitionProps {
   children: React.ReactNode
 }
 
 export function PageTransition({ children }: PageTransitionProps) {
   const pathname      = usePathname()
-  const overlayRef    = useRef<HTMLDivElement>(null)
-  const textRef       = useRef<HTMLDivElement>(null)
-  const [displayPath, setDisplayPath] = useState(pathname)
+  const topRef        = useRef<HTMLDivElement>(null)
+  const bottomRef     = useRef<HTMLDivElement>(null)
+  const nameRef       = useRef<HTMLDivElement>(null)
+  const numRef        = useRef<HTMLDivElement>(null)
   const isFirstRender = useRef(true)
   const { theme }     = useTheme()
 
   useEffect(() => {
-    // Skip animation on first page load — just show content immediately
     if (isFirstRender.current) {
       isFirstRender.current = false
       return
     }
 
-    const overlay = overlayRef.current
-    if (!overlay) return
+    const top    = topRef.current
+    const bottom = bottomRef.current
+    const nameEl = nameRef.current
+    const numEl  = numRef.current
+    if (!top || !bottom) return
 
-    // Pick overlay color based on destination route
-    const color = ROUTE_COLORS[pathname] ?? '#C8FF00'
+    const color    = ROUTE_COLORS[pathname] ?? '#C8FF00'
+    const isDark   = pathname === '/'
+    const textColor = isDark ? '#111111' : '#ffffff'
 
-    // Kill any ongoing animation
-    gsap.killTweensOf(overlay)
+    gsap.killTweensOf([top, bottom, nameEl, numEl])
 
     const tl = gsap.timeline()
-    const textEl = textRef.current
 
-    // Phase 1: Overlay sweeps DOWN covering the screen (old page disappears)
-    tl.set(overlay, {
-      backgroundColor: color,
-      yPercent: -100,
-      display: 'flex',
-    })
-    
-    if (textEl) {
-      tl.set(textEl, {
-        opacity: 0,
-        y: 20
-      }, '<')
+    // ── ENTER: panels slam in from top + bottom simultaneously ───────────────
+    tl.set([top, bottom], { backgroundColor: color, display: 'flex' })
+    tl.set(top,    { yPercent: -100 })
+    tl.set(bottom, { yPercent: 100 })
+
+    if (nameEl) tl.set(nameEl, { opacity: 0, y: 60, color: textColor }, '<')
+    if (numEl)  tl.set(numEl,  { opacity: 0, color: textColor }, '<')
+
+    tl.to(top,    { yPercent: 0,  duration: 0.5, ease: 'power4.inOut' }, '<')
+    tl.to(bottom, { yPercent: 0,  duration: 0.5, ease: 'power4.inOut' }, '<')
+
+    // ── Text animates in once panels meet ────────────────────────────────────
+    if (numEl) {
+      tl.to(numEl, { opacity: 1, duration: 0.25, ease: 'power2.out' }, '-=0.05')
+    }
+    if (nameEl) {
+      tl.to(nameEl, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, '<0.05')
     }
 
-    tl.to(overlay, {
-      yPercent: 0,
-      duration: 0.55,
-      ease: 'power4.inOut',
-      onComplete: () => {
-        // Switch content while overlay is covering everything
-        setDisplayPath(pathname)
-      },
-    })
-    
-    if (textEl) {
-      // Fade text in
-      tl.to(textEl, {
-        opacity: 1,
-        y: 0,
-        duration: 0.3,
-        ease: 'power2.out'
-      }, '-=0.2')
-      
-      // Hold to read text
-      tl.to(textEl, { duration: 0.2 })
-      
-      // Fade text out
-      tl.to(textEl, {
-        opacity: 0,
-        y: -20,
-        duration: 0.3,
-        ease: 'power2.in'
-      })
-    } else {
-      // Brief hold so new page has time to mount
-      tl.to(overlay, { duration: 0.15 })
+    // ── Hold ─────────────────────────────────────────────────────────────────
+    tl.to({}, { duration: 0.28 })
+
+    // ── Text exits ───────────────────────────────────────────────────────────
+    if (nameEl) {
+      tl.to(nameEl, { opacity: 0, y: -40, duration: 0.3, ease: 'power2.in' })
+    }
+    if (numEl) {
+      tl.to(numEl, { opacity: 0, duration: 0.2, ease: 'power2.in' }, '<')
     }
 
-    // Phase 2: Overlay sweeps DOWN out of view revealing the new page
-    tl.to(overlay, {
-      yPercent: 100,
-      duration: 0.6,
-      ease: 'power4.inOut',
-      onComplete: () => {
-        gsap.set(overlay, { display: 'none' })
-      },
-    }, textEl ? '-=0.1' : undefined)
+    // ── EXIT: panels retract opposite directions ──────────────────────────────
+    tl.to(top,    { yPercent: 100,  duration: 0.55, ease: 'power4.inOut',
+      onComplete: () => gsap.set(top, { display: 'none' })
+    }, '-=0.05')
+    tl.to(bottom, { yPercent: -100, duration: 0.55, ease: 'power4.inOut',
+      onComplete: () => gsap.set(bottom, { display: 'none' })
+    }, '<')
+
   }, [pathname]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
-      {/* Transition overlay — covers entire viewport during navigation */}
-      <div
-        ref={overlayRef}
-        className={styles.overlay}
-        aria-hidden="true"
-      >
-        <div 
-          ref={textRef} 
-          className={styles.overlayText}
-          style={{ color: pathname === '/' ? '#111111' : '#ffffff' }}
-        >
-          {ROUTE_NAMES[pathname] || 'Loading...'}
+      {/* Top panel */}
+      <div ref={topRef} className={styles.panelTop} aria-hidden="true">
+        <div ref={numRef} className={styles.routeNum}>
+          {ROUTE_NUMS[pathname] ?? '01'}
+        </div>
+        <div ref={nameRef} className={styles.routeName}>
+          {ROUTE_NAMES[pathname] ?? 'Loading'}
         </div>
       </div>
-      {/* Page content — rendered immediately, revealed by overlay exit */}
+
+      {/* Bottom panel — mirrors top */}
+      <div ref={bottomRef} className={styles.panelBottom} aria-hidden="true" />
+
+      {/* Page content */}
       <div className={styles.content}>
         {children}
       </div>

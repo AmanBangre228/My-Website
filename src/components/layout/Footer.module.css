@@ -1,8 +1,15 @@
 /* Footer Styles */
 
 .footer {
-  border-top: 1px solid var(--color-border);
   padding-bottom: var(--space-xl);
+}
+
+/* ── Animated divider line ────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin-block: 0;
+  transform-origin: left;
 }
 
 /* ── CTA Band ────────────────────────────────────────────────────────────── */
@@ -123,12 +130,32 @@
 }
 
 .link {
+  position: relative;
   color: var(--color-muted);
   transition: color var(--transition-base);
+  overflow: hidden;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-fg);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-base);
 }
 
 .link:hover {
   color: var(--color-fg);
+}
+
+.link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 /* ── Social ──────────────────────────────────────────────────────────────── */
@@ -139,12 +166,31 @@
 }
 
 .socialLink {
+  position: relative;
   color: var(--color-muted);
   transition: color var(--transition-base);
 }
 
+.socialLink::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-base);
+}
+
 .socialLink:hover {
   color: var(--color-primary);
+}
+
+.socialLink:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 /* ── Copyright ───────────────────────────────────────────────────────────── */

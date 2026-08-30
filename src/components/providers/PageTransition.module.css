@@ -1,27 +1,59 @@
-.overlay {
+/* ── Two-panel wipe — top strip ───────────────────────────────────────────── */
+.panelTop {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
-  height: 100vh;
-  z-index: 200;
+  height: 50vh;
+  z-index: 500;
   display: none;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
+  padding-bottom: 0.5rem;
   pointer-events: none;
+  will-change: transform;
 }
 
-.overlayText {
-  font-family: 'Sdasian-WyDon', sans-serif;
-  font-size: clamp(calc(3rem + 300pt), calc(6.5vw + 300pt), calc(8.8rem + 300pt));
-  font-style: italic;
+/* ── Bottom strip ─────────────────────────────────────────────────────────── */
+.panelBottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 50vh;
+  z-index: 500;
+  display: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ── Route number — small label above the name ────────────────────────────── */
+.routeNum {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Route name — big Sdasian-WyDon headline ──────────────────────────────── */
+.routeName {
+  font-family: 'Sdasian-WyDon', var(--font-display), sans-serif;
+  font-size: clamp(4rem, 10vw, 11rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  font-style: italic;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
   text-align: center;
-  margin: 0;
+  line-height: 0.85;
+  opacity: 0;
+  white-space: nowrap;
 }
 
+/* ── Page content wrapper ─────────────────────────────────────────────────── */
 .content {
   position: relative;
   width: 100%;
