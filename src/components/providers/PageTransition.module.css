@@ -1,0 +1,28 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.overlayText {
+  font-family: 'Sdasian-WyDon', sans-serif;
+  font-size: clamp(calc(3rem + 300pt), calc(6.5vw + 300pt), calc(8.8rem + 300pt));
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+}
+
+.content {
+  position: relative;
+  width: 100%;
+}

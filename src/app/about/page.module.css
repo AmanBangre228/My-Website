@@ -1,0 +1,171 @@
+/* About Page Styles */
+
+/* ── Hero ────────────────────────────────────────────────────────────────── */
+.hero {
+  min-height: 70svh;
+  display: flex;
+  align-items: flex-end;
+  padding-top: var(--nav-height);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, var(--color-glow) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.heroInner {
+  padding-bottom: var(--space-2xl);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.label {
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.label::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--color-primary);
+}
+
+.headline {
+  max-width: 80vw;
+  display: flex;
+  flex-direction: column;
+
+  @media (max-width: 768px) {
+    max-width: 100%;
+  }
+}
+
+/* Each word of the display headline — Reveal needs display:block to animate Y */
+.displayLine {
+  display: block;
+  overflow: hidden;
+}
+
+/* ── Story ───────────────────────────────────────────────────────────────── */
+.story {
+  padding-block: var(--space-3xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-2xl);
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+.storyLabel {
+  color: var(--color-primary);
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-md));
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.storyLabel::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--color-primary);
+}
+
+.storyRight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.storyPull {
+  color: var(--color-fg);
+  line-height: 1.35;
+}
+
+.storyBody {
+  color: var(--color-muted);
+}
+
+/* ── Values ──────────────────────────────────────────────────────────────── */
+.values {
+  padding-block: var(--space-3xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.valuesLabel {
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--space-2xl);
+}
+
+.valuesLabel::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--color-primary);
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xl) var(--space-2xl);
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.value {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  transition: border-color var(--transition-base);
+}
+
+.value:hover {
+  border-color: var(--color-primary);
+}
+
+.valueNum {
+  color: var(--color-primary);
+}
+
+.valueTitle {
+  color: var(--color-fg);
+  font-size: 1.5rem;
+}
+
+.valueBody {
+  color: var(--color-muted);
+}

@@ -1,0 +1,88 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   TYPOGRAPHY SYSTEM
+   All font sizes use clamp() for fluid scaling between mobile and desktop.
+   Reference: https://utopia.fyi/type/calculator
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── 1. DISPLAY ──────────────────────────────────────────────────────────── */
+/* Used for hero cinematic headlines — 6–14rem depending on viewport */
+.text-display {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.5vw, 8.8rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* ── 2. H1 ───────────────────────────────────────────────────────────────── */
+.text-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 7rem);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.025em;
+}
+
+/* ── 3. H2 ───────────────────────────────────────────────────────────────── */
+.text-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* ── 4. H3 ───────────────────────────────────────────────────────────────── */
+.text-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* ── 5. BODY ─────────────────────────────────────────────────────────────── */
+.text-body {
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+/* ── 6. BODY LARGE ───────────────────────────────────────────────────────── */
+.text-body-lg {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: 0.005em;
+}
+
+/* ── 7. LABEL ────────────────────────────────────────────────────────────── */
+/* Small uppercase metadata — project numbers, categories, nav items */
+.text-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ── 8. CAPTION ──────────────────────────────────────────────────────────── */
+.text-caption {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* ── 9. UTILITY MODIFIERS ────────────────────────────────────────────────── */
+.text-primary   { color: var(--color-primary); }
+.text-muted     { color: var(--color-muted); }
+.text-fg        { color: var(--color-fg); }
+.text-uppercase { text-transform: uppercase; }
+.text-center    { text-align: center; }

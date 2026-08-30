@@ -1,0 +1,173 @@
+/* Navigation Component Styles */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  transition: background var(--transition-slow), backdrop-filter var(--transition-slow);
+}
+
+.scrolled {
+  background: rgba(5, 5, 5, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* ── Logo ────────────────────────────────────────────────────────────────── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logoText {
+  font-family: var(--font-name);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-fg);
+  transition: color var(--transition-base);
+}
+
+.logoDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  transition: background-color var(--transition-theme);
+}
+
+/* ── Desktop Links ───────────────────────────────────────────────────────── */
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.link {
+  position: relative;
+  color: var(--color-muted);
+  transition: color var(--transition-base);
+  padding-block: 4px;
+}
+
+.link:hover,
+.active {
+  color: var(--color-fg);
+}
+
+.active {
+  color: var(--color-primary) !important;
+}
+
+/* Animated underline on hover */
+.linkUnderline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
+.link:hover .linkUnderline {
+  transform: scaleX(1);
+}
+
+/* ── Hamburger ───────────────────────────────────────────────────────────── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  cursor: none;
+}
+
+.bar {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--color-fg);
+  border-radius: 2px;
+  transition:
+    transform 0.4s var(--ease-out-expo),
+    opacity 0.3s ease;
+  transform-origin: center;
+}
+
+.barTop    { transform: translateY(6.5px) rotate(45deg); }
+.barHide   { opacity: 0; transform: scaleX(0); }
+.barBottom { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ── Mobile Menu ─────────────────────────────────────────────────────────── */
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--gutter);
+  padding-top: calc(var(--nav-height) + var(--space-lg));
+}
+
+.mobileLinks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.mobileLink {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  transition: color var(--transition-base);
+}
+
+.mobileLink:hover .mobileLinkLabel {
+  color: var(--color-primary);
+}
+
+.mobileLinkNum {
+  color: var(--color-muted);
+  min-width: 2rem;
+}
+
+.mobileLinkLabel {
+  color: var(--color-fg);
+  transition: color var(--transition-base);
+}
+
+.mobileFooter {
+  margin-top: auto;
+  padding-top: var(--space-lg);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}

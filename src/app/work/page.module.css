@@ -1,0 +1,115 @@
+/* Work Page Styles */
+
+.hero {
+  min-height: 60svh;
+  display: flex;
+  align-items: flex-end;
+  padding-top: var(--nav-height);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  right: 0;
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, var(--color-glow) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.heroInner {
+  padding-bottom: var(--space-2xl);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.label {
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.label::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--color-primary);
+}
+
+.headline {
+  max-width: 80vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.displayLine {
+  display: block;
+  overflow: hidden;
+}
+
+.sub {
+  color: var(--color-muted);
+  max-width: 600px;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  line-height: 1.4;
+}
+
+/* ── Filter row ──────────────────────────────────────────────────────────── */
+.filters {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.filter {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-muted);
+  background: transparent;
+  cursor: none;
+  transition:
+    color var(--transition-base),
+    border-color var(--transition-base),
+    background-color var(--transition-base);
+}
+
+.filter:hover {
+  color: var(--color-fg);
+  border-color: var(--color-fg);
+}
+
+.filterActive {
+  color: var(--color-bg) !important;
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* ── Grid ────────────────────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl) var(--space-lg);
+  padding-block: var(--space-2xl);
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
