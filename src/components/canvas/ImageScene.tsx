@@ -13,7 +13,7 @@ import { useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 import { SceneWrapper } from './SceneWrapper'
 
-// ── Vertex shader ─────────────────────────────────────────────────────────────
+// ── Vertex shader ────────────────────────────────────────────────────
 const vertexShader = `
   uniform float uTime;
   uniform float uBreathStrength;
@@ -23,23 +23,19 @@ const vertexShader = `
     vUv = uv;
     vec3 pos = position;
 
-    // Organic multi-frequency breathing across the mesh surface
+    // 2-frequency breathing (was 4 — reduced for GPU perf)
     float wave =
       sin(pos.x * 1.2 + uTime * 0.55) * 0.22 +
-      sin(pos.y * 1.8 + uTime * 0.45) * 0.22 +
-      sin((pos.x + pos.y) * 1.0 + uTime * 0.75) * 0.15 +
-      cos(pos.x * 0.8 - pos.y * 1.2 + uTime * 0.60) * 0.10;
+      sin(pos.y * 1.8 + uTime * 0.45) * 0.22;
 
     pos.z += wave * uBreathStrength;
-
-    // Global Y float — whole image rises and falls
-    pos.y += sin(uTime * 0.38) * 0.15 * uBreathStrength;
+    pos.y += sin(uTime * 0.38) * 0.12 * uBreathStrength;
 
     gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
   }
 `
 
-// ── Fragment shader ───────────────────────────────────────────────────────────
+// ── Fragment shader ────────────────────────────────────────────────────
 const fragmentShader = `
   uniform sampler2D uTexture;
   uniform float uTime;
@@ -51,27 +47,20 @@ const fragmentShader = `
   void main() {
     vec2 uv = vUv;
 
-    // Multi-layer UV distortion — visible ripple and flow
+    // 3-layer UV distortion (was 6 — reduced for GPU perf)
     float d = uDistortion;
-    uv.x += sin(uv.y * 5.5  + uTime * 0.85) * d;
-    uv.y += sin(uv.x * 4.5  + uTime * 0.70) * d;
-    uv.x += sin(uv.y * 3.0  + uTime * 1.10) * d * 0.65;
-    uv.y += cos(uv.x * 3.8  + uTime * 0.50) * d * 0.65;
-    uv.x += cos(uv.y * 7.0  + uTime * 1.40) * d * 0.35;
-    uv.y += sin(uv.x * 6.0  + uTime * 1.20) * d * 0.35;
+    uv.x += sin(uv.y * 5.5 + uTime * 0.85) * d;
+    uv.y += sin(uv.x * 4.5 + uTime * 0.70) * d;
+    uv.x += sin(uv.y * 3.0 + uTime * 1.10) * d * 0.5;
 
     uv = clamp(uv, 0.001, 0.999);
 
     vec4 color = texture2D(uTexture, uv);
 
-    // Glow pulse — neon bright pixels throb
+    // Subtle glow pulse
     float brightness = dot(color.rgb, vec3(0.299, 0.587, 0.114));
-    float pulse = sin(uTime * 1.1) * 0.18 + 1.0;
+    float pulse = sin(uTime * 1.1) * 0.15 + 1.0;
     color.rgb += color.rgb * brightness * pulse * uGlowStrength;
-
-    // High-frequency micro-shimmer on hot highlights
-    float shimmer = sin(uTime * 3.5 + uv.x * 22.0 + uv.y * 18.0) * 0.03 + 1.0;
-    color.rgb *= shimmer;
 
     gl_FragColor = vec4(color.rgb, uOpacity);
   }

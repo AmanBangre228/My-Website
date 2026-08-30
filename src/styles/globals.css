@@ -4,14 +4,14 @@
    Import order in layout.tsx: globals.css → themes.css → typography.css
 ───────────────────────────────────────────────────────────────────────────── */
 
-/* ── 1. IMPORT GOOGLE FONTS ─────────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap');
+/* Fonts are self-hosted via next/font/google in layout.tsx — no @import needed */
 
 @font-face {
   font-family: 'Sdasian-WyDon';
   src: url('/Sdasian-WyDon.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
+  font-display: optional;
 }
 
 @font-face {
@@ -19,6 +19,7 @@
   src: url('/AvengeroDisassembledRegular-nRvd4.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
+  font-display: optional;
 }
 
 /* ── 2. DESIGN TOKENS ───────────────────────────────────────────────────── */

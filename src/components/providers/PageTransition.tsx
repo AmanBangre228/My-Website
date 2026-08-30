@@ -141,7 +141,7 @@ export function PageTransition({ children }: PageTransitionProps) {
         </div>
       </div>
       {/* Page content — rendered immediately, revealed by overlay exit */}
-      <div key={displayPath} className={styles.content}>
+      <div className={styles.content}>
         {children}
       </div>
     </>

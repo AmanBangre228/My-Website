@@ -20,26 +20,25 @@ interface SmoothScrollProviderProps {
 
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   useEffect(() => {
-    // Create Lenis instance with sensible defaults
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // expo out
+      duration: 0.9,          // was 1.2 — snappier without feeling abrupt
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      touchMultiplier: 2,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.5,   // was 2 — less twitchy on mobile
     })
 
-    // Tell GSAP's ScrollTrigger to use Lenis's scroll position
     lenis.on('scroll', ScrollTrigger.update)
 
-    // Hook Lenis into GSAP's ticker so they stay in sync
     const rafId = gsap.ticker.add((time) => {
-      lenis.raf(time * 1000) // GSAP time is in seconds; Lenis expects ms
+      lenis.raf(time * 1000)
     })
 
-    // Disable GSAP's built-in lag smoothing to avoid conflicts
-    gsap.ticker.lagSmoothing(0)
+    // Keep default lag smoothing (500, 33) — disabling it causes jitter spikes
+    // when GPU frames are heavy (WebGL scenes)
+    gsap.ticker.lagSmoothing(500, 33)
 
     return () => {
       gsap.ticker.remove(rafId)
