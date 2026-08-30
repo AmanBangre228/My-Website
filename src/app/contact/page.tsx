@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import { ThemeController } from '@/components/ui/ThemeController'
 import { ContactForm } from './ContactForm'
 import { Reveal } from '@/components/ui/Reveal'
+import { ScrollSection } from '@/components/ui/ScrollSection'
 import styles from './page.module.css'
 
 export const metadata: Metadata = {
@@ -31,6 +32,13 @@ export default function ContactPage() {
           </h1>
         </div>
       </section>
+
+      {/* Scroll-driven text strip */}
+      <ScrollSection
+        text="Let's Talk · Get In Touch · Say Hello · Start Something ·"
+        direction="left"
+        color="#ff7b00"
+      />
 
       {/* Contact content */}
       <section className={`container ${styles.content}`}>

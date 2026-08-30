@@ -1,4 +1,8 @@
-/* ── Two-panel wipe — top strip ───────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   PageTransition — Two-panel wipe with centered giant Sdasian overlay
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Top colored strip (top half of screen) ─────────────────────────────── */
 .panelTop {
   position: fixed;
   top: 0;
@@ -7,15 +11,11 @@
   height: 50vh;
   z-index: 500;
   display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  padding-bottom: 0.5rem;
   pointer-events: none;
   will-change: transform;
 }
 
-/* ── Bottom strip ─────────────────────────────────────────────────────────── */
+/* ── Bottom colored strip (bottom half of screen) ───────────────────────── */
 .panelBottom {
   position: fixed;
   bottom: 0;
@@ -28,32 +28,59 @@
   will-change: transform;
 }
 
-/* ── Route number — small label above the name ────────────────────────────── */
-.routeNum {
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  opacity: 0;
-  margin-bottom: 0.5rem;
+/* ── Text layer — full-screen, centered, sits above both panels ─────────── */
+.textLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 502;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
 }
 
-/* ── Route name — big Sdasian-WyDon headline ──────────────────────────────── */
+/* ── Vertical stack: number on top, name below ──────────────────────────── */
+.textInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  padding-inline: 1rem;
+  width: 100%;
+}
+
+/* ── Route number — spaced label above the name ─────────────────────────── */
+.routeNum {
+  font-family: var(--font-body);
+  font-size: clamp(0.6rem, 1vw, 0.8rem);
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  opacity: 0;
+  white-space: nowrap;
+}
+
+/* ── Route name — GIANT Sdasian-WyDon, viewport-filling ─────────────────── */
 .routeName {
   font-family: 'Sdasian-WyDon', var(--font-display), sans-serif;
-  font-size: clamp(4rem, 10vw, 11rem);
+  /* Scale from 5rem on mobile to nearly full-width on desktop */
+  font-size: clamp(5rem, 16vw, 18rem);
   font-weight: 800;
   font-style: italic;
   letter-spacing: -0.04em;
   text-transform: uppercase;
   text-align: center;
-  line-height: 0.85;
+  line-height: 0.82;
   opacity: 0;
   white-space: nowrap;
+  /* Ensure the giant text doesn't overflow and cause scroll */
+  overflow: hidden;
+  max-width: 100vw;
 }
 
-/* ── Page content wrapper ─────────────────────────────────────────────────── */
+/* ── Page content ────────────────────────────────────────────────────────── */
 .content {
   position: relative;
   width: 100%;

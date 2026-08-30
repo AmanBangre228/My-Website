@@ -4,6 +4,7 @@
 import type { Metadata } from 'next'
 import { ThemeController } from '@/components/ui/ThemeController'
 import { Reveal } from '@/components/ui/Reveal'
+import { ScrollSection } from '@/components/ui/ScrollSection'
 import styles from './page.module.css'
 
 
@@ -37,6 +38,13 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Scroll-driven text strip */}
+      <ScrollSection
+        text="Innovation · Engineering · Space · Sustainability · Future · Ideas ·"
+        direction="left"
+        color="#FF2D78"
+      />
+
       {/* Studio story */}
       <section className={`container ${styles.story}`} aria-label="Studio story">
         <div className={styles.storyGrid}>
@@ -62,6 +70,13 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Scroll-driven text strip — opposite direction */}
+      <ScrollSection
+        text="Curious · Creative · Builder · Thinker · Explorer · Maker ·"
+        direction="right"
+        color="rgba(247, 247, 242, 0.15)"
+      />
 
       {/* Values */}
       <section className={`container ${styles.values}`} aria-labelledby="values-heading">

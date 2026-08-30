@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import { ThemeController } from '@/components/ui/ThemeController'
 import { ProjectCard }     from '@/components/sections/ProjectCard'
 import { Reveal }          from '@/components/ui/Reveal'
+import { ScrollSection }   from '@/components/ui/ScrollSection'
 import { projects }        from '@/data/projects'
 import styles from './page.module.css'
 
@@ -50,6 +51,13 @@ export default function WorkPage() {
           </button>
         ))}
       </Reveal>
+
+      {/* Scroll-driven text strip */}
+      <ScrollSection
+        text="Projects · Work · Engineering · Innovation · Ideas · Building ·"
+        direction="left"
+        color="#00C2FF"
+      />
 
       {/* Ongoing & Completed section */}
       <div className="container" style={{ marginTop: '4rem', marginBottom: '2rem' }}>

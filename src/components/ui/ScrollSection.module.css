@@ -1,0 +1,29 @@
+/* ── ScrollSection — horizontal scrolling text strip ─────────────────────── */
+
+.wrapper {
+  width: 100%;
+  overflow: hidden;
+  padding-block: clamp(2rem, 4vw, 4rem);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.text {
+  /* Use the custom color if passed, else fall back to muted */
+  color: var(--scroll-text-color, var(--color-muted));
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7vw, 9rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  /* Outline / stroke style for every-other row */
+  -webkit-text-stroke: 1px var(--scroll-text-color, var(--color-muted));
+}
