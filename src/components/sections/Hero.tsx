@@ -45,22 +45,43 @@ export function Hero() {
   const statsRef    = useRef<HTMLDivElement>(null)
   const sectionRef  = useRef<HTMLElement>(null)
 
-  // ── Mouse parallax on orb ─────────────────────────────────────────────────
+  // ── Mouse parallax on orb — use quickSetter to avoid creating a tween per event
   useEffect(() => {
     const orb = orbRef.current
     if (!orb) return
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    const setX = gsap.quickSetter(orb, 'x', 'px')
+    const setY = gsap.quickSetter(orb, 'y', 'px')
+    let targetX = 0, targetY = 0
+    let rafId = 0
 
     const onMouseMove = (e: MouseEvent) => {
-      if (prefersReduced) return
       const nx = (e.clientX / window.innerWidth  - 0.5) * 2
       const ny = (e.clientY / window.innerHeight - 0.5) * 2
-      gsap.to(orb, { x: nx * 40, y: ny * 30, duration: 1.8, ease: 'power2.out' })
+      targetX = nx * 40
+      targetY = ny * 30
     }
 
-    window.addEventListener('mousemove', onMouseMove)
-    return () => window.removeEventListener('mousemove', onMouseMove)
+    // Lerp in RAF instead of spawning a GSAP tween per event
+    let currentX = 0, currentY = 0
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t
+    const tick = () => {
+      currentX = lerp(currentX, targetX, 0.06)
+      currentY = lerp(currentY, targetY, 0.06)
+      setX(currentX)
+      setY(currentY)
+      rafId = requestAnimationFrame(tick)
+    }
+    rafId = requestAnimationFrame(tick)
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true })
+    return () => {
+      cancelAnimationFrame(rafId)
+      window.removeEventListener('mousemove', onMouseMove)
+    }
   }, [])
 
   // ── Scroll-driven parallax: orb + glow drift as user scrolls ─────────────
@@ -71,15 +92,21 @@ export function Hero() {
     const section = sectionRef.current
     const orb     = orbRef.current
     const glow    = glowRef.current
+    const ownedSTs: ScrollTrigger[] = []
 
     const tweens = [
       orb  && gsap.to(orb,  { y: 120,  ease: 'none', scrollTrigger: { trigger: section!, start: 'top top', end: 'bottom top', scrub: 1 } }),
       glow && gsap.to(glow, { y: -60, ease: 'none', scrollTrigger: { trigger: section!, start: 'top top', end: 'bottom top', scrub: 1.5 } }),
     ].filter(Boolean)
 
+    tweens.forEach((t) => {
+      const st = (t as gsap.core.Tween).scrollTrigger
+      if (st) ownedSTs.push(st)
+    })
+
     return () => {
       tweens.forEach((t) => t && (t as gsap.core.Tween).kill())
-      ScrollTrigger.getAll().forEach((st) => st.kill())
+      ownedSTs.forEach((st) => st.kill())
     }
   }, [])
 

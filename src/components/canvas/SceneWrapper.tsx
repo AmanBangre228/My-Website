@@ -36,10 +36,11 @@ export function SceneWrapper({
       aria-hidden="true"
     >
       <Canvas
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true }}
+        dpr={[1, 1]}
+        gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}
         camera={{ position: [0, 0, cameraZ], fov: 60 }}
         style={{ background: 'transparent' }}
+        frameloop="always"
       >
         <Suspense fallback={null}>
           {children}

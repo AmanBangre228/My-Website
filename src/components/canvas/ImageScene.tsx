@@ -135,7 +135,7 @@ function ImagePlane({
 
   return (
     <mesh ref={meshRef} position={[offsetX, offsetY, 0]}>
-      <planeGeometry args={[planeW, planeH, 80, 50]} />
+      <planeGeometry args={[planeW, planeH, 32, 20]} />
       <shaderMaterial
         vertexShader={vertexShader}
         fragmentShader={fragmentShader}

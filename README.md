@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aman Bangre — Portfolio
 
-## Getting Started
+A cinematic, WebGL-powered personal portfolio built with **Next.js 16**, **React 19**, **Three.js**, **GSAP**, and **Framer Motion**.
 
-First, run the development server:
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_USERNAME/awwwards)
+
+---
+
+## ✨ Features
+
+- 🌐 **WebGL Scenes** — Procedural tree, wave, fire & image shaders via `@react-three/fiber`
+- 🎞️ **GSAP Animations** — ScrollTrigger parallax, scroll reveals, magnetic buttons
+- 🌊 **Lenis Smooth Scroll** — Synchronized with GSAP's ticker for zero-jitter scrolling
+- 🎨 **Dynamic Theming** — 7 color themes switched on navigation
+- 📬 **Contact Form** — Server Actions + Resend email API
+- ⚡ **Optimized** — GPU-compositor hints, passive event listeners, reduced vertex geometry
+- 🖱️ **Custom Cursor** — Lagless dot + trailing ring with RAF lerp
+- 📱 **Responsive** — Works across all screen sizes
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- A [Resend](https://resend.com) account for the contact form
+
+### Local Development
 
 ```bash
+# 1. Clone the repo
+git clone https://github.com/YOUR_USERNAME/awwwards.git
+cd awwwards
+
+# 2. Install dependencies
+npm install
+
+# 3. Set up environment variables
+cp .env.example .env.local
+# Edit .env.local and add your RESEND_API_KEY
+
+# 4. Start the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔧 Available Scripts
 
-## Learn More
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server (Turbopack) |
+| `npm run build` | Create optimized production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🌍 Deployment (Vercel)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This project is optimized for **Vercel** deployment with Server Actions.
 
-## Deploy on Vercel
+### One-click Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_USERNAME/awwwards)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Manual Deploy
+
+1. Push your code to GitHub
+2. Import the repository on [vercel.com/new](https://vercel.com/new)
+3. Add your environment variable in **Settings → Environment Variables**:
+   - `RESEND_API_KEY` — your Resend API key
+4. Click **Deploy** ✅
+
+> **Note:** The contact form uses Next.js Server Actions and requires the Vercel Node.js runtime. Do not set `output: 'export'` in `next.config.ts`.
+
+---
+
+## 🗂️ Project Structure
+
+```
+src/
+├── app/                  # Next.js App Router (pages, layouts, server actions)
+│   ├── actions/          # Server Actions (contact form)
+│   ├── about/            # About page
+│   ├── contact/          # Contact page
+│   └── work/             # Work/projects page
+├── components/
+│   ├── canvas/           # Three.js WebGL scenes
+│   ├── layout/           # Navigation, Footer
+│   ├── providers/        # ThemeProvider, SmoothScrollProvider, PageTransition
+│   ├── sections/         # Hero, FeaturedWork, AboutTeaser, Marquee, ProjectCard
+│   └── ui/               # CustomCursor, MagneticButton, Reveal
+├── hooks/                # useParallax, useScrollReveal
+├── lib/                  # Animation presets (GSAP)
+└── styles/               # globals.css, themes.css, typography.css
+```
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| UI | React 19 |
+| 3D / WebGL | Three.js + `@react-three/fiber` + `@react-three/drei` |
+| Post-processing | `@react-three/postprocessing` (Bloom) |
+| Animation | GSAP 3 + ScrollTrigger + Framer Motion |
+| Smooth Scroll | Lenis |
+| Email | Resend |
+| Styling | Vanilla CSS (CSS Modules + global design tokens) |
+| Fonts | Google Fonts via `next/font` (self-hosted) |
+| Deployment | Vercel |
+
+---
+
+## 📄 License
+
+MIT — feel free to use as inspiration. Please don't deploy it as-is as your own portfolio.

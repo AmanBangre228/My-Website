@@ -81,10 +81,10 @@ export function CustomCursor() {
       document.removeEventListener('mousemove', onFirstMove)
     }
 
-    document.addEventListener('mousemove', onFirstMove)
-    document.addEventListener('mousemove', onMouseMove)
-    document.addEventListener('mouseover', onMouseOver)
-    document.addEventListener('mouseout',  onMouseOut)
+    document.addEventListener('mousemove', onFirstMove, { passive: true })
+    document.addEventListener('mousemove', onMouseMove,  { passive: true })
+    document.addEventListener('mouseover', onMouseOver,  { passive: true })
+    document.addEventListener('mouseout',  onMouseOut,   { passive: true })
     document.addEventListener('click',     onClick)
 
     return () => {

@@ -54,6 +54,7 @@
   opacity: 0.15;
   transition: background var(--transition-theme);
   animation: orbFloat 6s ease-in-out infinite;
+  will-change: transform;
 }
 
 .orbRing {

@@ -42,7 +42,7 @@ export function useParallax<T extends HTMLElement>(speed: number = 0.3) {
           trigger: el,
           start: 'top bottom',
           end:   'bottom top',
-          scrub: true,
+          scrub: 1,
         },
       }
     )

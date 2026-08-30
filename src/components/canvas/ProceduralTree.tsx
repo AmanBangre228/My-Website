@@ -255,7 +255,7 @@ function TreeMesh() {
   const materialRef = useRef<THREE.ShaderMaterial>(null)
   const { pointer, size, camera } = useThree()
   
-  const geometry = useMemo(() => generateTreeGeometry(6, 2.5, 0.3, 0.8, 0.6, 0.5), [])
+  const geometry = useMemo(() => generateTreeGeometry(5, 2.5, 0.28, 0.78, 0.6, 0.5), [])
 
   useFrame(({ clock }) => {
     if (materialRef.current) {

@@ -1,0 +1,22 @@
+# Normalize line endings to LF in the repository.
+# Git will auto-convert to CRLF on Windows checkouts.
+* text=auto eol=lf
+
+# Binary files — never touch line endings
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.avif binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary
+*.eot  binary
+
+# Shader files — keep as LF
+*.glsl text eol=lf
+*.vert text eol=lf
+*.frag text eol=lf

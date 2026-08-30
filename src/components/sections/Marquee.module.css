@@ -12,6 +12,7 @@
   gap: 0;
   width: max-content;
   animation: marquee 28s linear infinite;
+  will-change: transform;
 }
 
 .track:hover {
