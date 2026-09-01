@@ -24,3 +24,8 @@ export const FireSceneClient = dynamic(
   () => import('./FireScene'),
   { ssr: false }
 )
+
+export const ParticleFieldClient = dynamic(
+  () => import('./ParticleField').then(mod => mod.ParticleField),
+  { ssr: false }
+)

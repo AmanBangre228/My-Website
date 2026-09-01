@@ -6,6 +6,8 @@ import { ThemeController } from '@/components/ui/ThemeController'
 import { ProjectCard }     from '@/components/sections/ProjectCard'
 import { Reveal }          from '@/components/ui/Reveal'
 import { ScrollSection }   from '@/components/ui/ScrollSection'
+import { BuildCTA }        from '@/components/ui/BuildCTA'
+import { ParticleFieldClient } from '@/components/canvas/ClientScenes'
 import { projects }        from '@/data/projects'
 import styles from './page.module.css'
 
@@ -18,6 +20,15 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
+      {/* GPU particle field — WAVES shape, cyan theme */}
+      <ParticleFieldClient
+        shape="waves"
+        primaryColor="#00C2FF"
+        accentColor="#aaeeff"
+        mouseColor="#00C2FF"
+        bloomIntensity={1.3}
+      />
+
       <ThemeController theme="blue" />
 
       {/* Page hero */}
@@ -82,6 +93,9 @@ export default function WorkPage() {
           <ProjectCard key={project.id} project={project} index={i + 3} />
         ))}
       </section>
+
+      {/* Build CTA — links to /contact */}
+      <BuildCTA />
     </>
   )
 }

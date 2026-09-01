@@ -231,13 +231,19 @@
 /* ── Scroll indicator ────────────────────────────────────────────────────── */
 .scrollIndicator {
   position: absolute;
-  bottom: 2rem;
+  /* Anchor to the viewport bottom minus stats strip height (~120px) */
+  bottom: calc(var(--stats-strip-h, 120px) + 1.5rem);
   left: var(--gutter);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-sm);
   z-index: 1;
+  pointer-events: none;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
 }
 
 .scrollLine {
@@ -292,6 +298,17 @@
   align-items: center;
   text-align: center;
   gap: var(--space-xs);
+  transition: transform var(--transition-base);
+  cursor: default;
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+}
+
+.stat:hover .statValue {
+  color: var(--color-primary);
+  transition: color var(--transition-base);
 }
 
 .statValue {

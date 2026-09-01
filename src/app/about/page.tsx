@@ -6,6 +6,8 @@ import { ThemeController } from '@/components/ui/ThemeController'
 import { Reveal } from '@/components/ui/Reveal'
 import { ScrollSection } from '@/components/ui/ScrollSection'
 import { ScrollParallax } from '@/components/ui/ScrollParallax'
+import { BuildCTA } from '@/components/ui/BuildCTA'
+import { ParticleFieldClient } from '@/components/canvas/ClientScenes'
 import styles from './page.module.css'
 
 
@@ -18,6 +20,14 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      {/* GPU particle field — FLOWER shape, pink theme */}
+      <ParticleFieldClient
+        shape="flower"
+        primaryColor="#FF2D78"
+        accentColor="#ffaac8"
+        mouseColor="#FF2D78"
+        bloomIntensity={1.3}
+      />
 
       <ThemeController theme="pink" />
 
@@ -105,6 +115,9 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+
+      {/* Build CTA — links to /contact */}
+      <BuildCTA />
     </>
   )
 }

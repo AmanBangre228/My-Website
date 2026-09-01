@@ -209,5 +209,115 @@ a {
 }
 
 /* ── 11. 3D CANVAS LAYERING ──────────────────────────────────────────────── */
-/* Canvas is position:fixed z-index:-1 — all page content naturally sits above.
-   No explicit z-index needed on main/nav/footer. */
+/* Canvas is position:fixed z-index:-9999 — all page content naturally sits above.
+   main + footer need position:relative + z-index:1 to establish their own
+   stacking contexts and guarantee they stay above the WebGL canvas. */
+
+#main-content {
+  position: relative;
+  z-index: 1;
+  isolation: isolate; /* Creates a stacking context without forcing opaque background */
+}
+
+/* Footer also needs a stacking context */
+footer[role="contentinfo"] {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+/* ── 12. GLOBAL MICRO-EFFECTS ────────────────────────────────────────────── */
+
+/* Universal link hover: slides a colored underline in from left */
+a:not([class]) {
+  position: relative;
+}
+a:not([class])::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 280ms var(--ease-out-quart);
+}
+a:not([class]):hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Button press micro-feedback */
+button:active,
+a:active {
+  transform: scale(0.97);
+}
+
+/* Image hover scale */
+img {
+  transition: transform var(--transition-base);
+}
+img:hover {
+  transform: scale(1.02);
+}
+
+/* Reveal utility — add .reveal-up to any element */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Section entry — subtle fade across entire section */
+section {
+  opacity: 1;
+}
+
+/* Cursor pointer on interactive elements */
+[data-cursor='expand'],
+[role='button'] {
+  cursor: none;
+}
+
+/* ── 13. GRADIENT TEXT UTILITY ───────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-fg) 60%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── 14. SHIMMER LOADING STATE ───────────────────────────────────────────── */
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position: 200% center; }
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    var(--color-border) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 200% auto;
+  animation: shimmer 1.5s linear infinite;
+}
+
+/* ── 15. HOVER GLOW UTILITY ──────────────────────────────────────────────── */
+.hover-glow {
+  transition: box-shadow var(--transition-base), transform var(--transition-fast);
+}
+.hover-glow:hover {
+  box-shadow: 0 0 40px var(--color-glow-strong);
+  transform: translateY(-2px);
+}

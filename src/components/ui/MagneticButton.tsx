@@ -2,7 +2,7 @@
 // MagneticButton — Interactive wrapper that pulls toward the cursor
 //
 // How it works:
-//  1. On mouse enter: track cursor distance to element center
+//  1. On mouse enter: scale up slightly + track cursor distance to element center
 //  2. The wrapper translates toward the cursor by a fraction of the distance
 //  3. On mouse leave: spring back to origin with GSAP elastic easing
 //
@@ -25,6 +25,11 @@ export function MagneticButton({
   className = '',
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null)
+
+  const onMouseEnter = () => {
+    if (!ref.current) return
+    gsap.to(ref.current, { scale: 1.06, duration: 0.3, ease: 'power2.out' })
+  }
 
   const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = ref.current
@@ -49,6 +54,7 @@ export function MagneticButton({
     gsap.to(ref.current, {
       x: 0,
       y: 0,
+      scale: 1,
       duration: 0.7,
       ease: 'elastic.out(1, 0.4)',
     })
@@ -58,6 +64,7 @@ export function MagneticButton({
     <div
       ref={ref}
       className={className}
+      onMouseEnter={onMouseEnter}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
       data-cursor="expand"

@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // SceneWrapper — shared Canvas + Bloom post-processing shell
 // Every page-specific scene is rendered inside this wrapper.
-// Canvas sits at z-index:0, pointer-events:none so it never blocks UI.
+// Canvas sits at z-index:-1 by default, pointer-events:none so it never blocks UI.
 // ─────────────────────────────────────────────────────────────────────────────
 'use client'
 
@@ -15,6 +15,8 @@ interface SceneWrapperProps {
   bloomThreshold?: number
   bloomRadius?: number
   cameraZ?: number
+  /** z-index for the fixed canvas div — default -1, pass -10 to go behind everything */
+  zIndex?: number
 }
 
 export function SceneWrapper({
@@ -23,13 +25,14 @@ export function SceneWrapper({
   bloomThreshold = 0.1,
   bloomRadius = 0.8,
   cameraZ = 8,
+  zIndex = -1,
 }: SceneWrapperProps) {
   return (
     <div
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: -1,
+        zIndex,
         pointerEvents: 'none',
         overflow: 'hidden',
       }}

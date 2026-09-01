@@ -3,9 +3,26 @@
 .wrapper {
   width: 100%;
   overflow: hidden;
-  padding-block: clamp(1rem, 2vw, 2rem);
+  /* Contain the horizontal scrolling text — prevents bleed into adjacent sections */
+  contain: layout paint;
+  padding-block: clamp(1.2rem, 2.5vw, 2.5rem);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
+  /* Subtle fade in/out at edges via mask */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
 }
 
 .track {

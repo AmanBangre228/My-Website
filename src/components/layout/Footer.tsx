@@ -7,7 +7,6 @@ import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Reveal } from '@/components/ui/Reveal'
 import styles from './Footer.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -26,25 +25,8 @@ const socialLinks = [
 ]
 
 export function Footer() {
-  const headlineRef = useRef<HTMLHeadingElement>(null)
   const linksRef    = useRef<HTMLDivElement>(null)
   const lineRef     = useRef<HTMLDivElement>(null)
-
-  // Clip-path reveal on the CTA headline
-  useEffect(() => {
-    const el = headlineRef.current
-    if (!el) return
-    const tween = gsap.fromTo(el,
-      { clipPath: 'inset(0 100% 0 0)' },
-      {
-        clipPath: 'inset(0 0% 0 0)',
-        duration: 1.1,
-        ease: 'power4.out',
-        scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none reverse' },
-      }
-    )
-    return () => { tween.kill() }
-  }, [])
 
   // Stagger reveal on nav + social links
   useEffect(() => {
@@ -83,23 +65,6 @@ export function Footer() {
 
   return (
     <footer className={styles.footer} role="contentinfo">
-      {/* CTA band */}
-      <div className={`container ${styles.cta}`}>
-        <Reveal y={30} className={styles.ctaText}>
-          <p className={`text-label ${styles.ctaLabel}`}>Start a project</p>
-          <h2 ref={headlineRef} className={`text-h1 ${styles.ctaHeadline}`}>
-            Let's build something<br />
-            <span className={styles.ctaAccent}>extraordinary.</span>
-          </h2>
-        </Reveal>
-        <Reveal y={20} delay={0.15}>
-          <Link href="/contact" className={styles.ctaButton} data-cursor="expand">
-            Get in touch
-            <span aria-hidden="true">↗</span>
-          </Link>
-        </Reveal>
-      </div>
-
       {/* Animated divider line */}
       <div className="container">
         <div ref={lineRef} className={styles.divider} />
