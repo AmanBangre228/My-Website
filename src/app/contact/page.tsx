@@ -6,7 +6,7 @@ import { ThemeController } from '@/components/ui/ThemeController'
 import { ContactForm } from './ContactForm'
 import { Reveal } from '@/components/ui/Reveal'
 import { ScrollSection } from '@/components/ui/ScrollSection'
-import { ParticleFieldClient } from '@/components/canvas/ClientScenes'
+
 import styles from './page.module.css'
 
 export const metadata: Metadata = {
@@ -18,14 +18,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      {/* GPU particle field — FIRE shape, orange theme */}
-      <ParticleFieldClient
-        shape="fire"
-        primaryColor="#ff7b00"
-        accentColor="#ffdd55"
-        mouseColor="#ffcc00"
-        bloomIntensity={1.4}
-      />
+
 
       <ThemeController theme="yellow" />
 
