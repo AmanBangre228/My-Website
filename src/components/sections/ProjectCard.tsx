@@ -1,21 +1,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// ProjectCard — Highly interactive card for the work/portfolio section
-//
-// Features:
-//  • Project number, title, category, year, tags
-//  • Color accent per project (matches the project's theme)
-//  • Hover: image scale, color bleed, cursor expand, metadata reveal
-//  • No external images needed for Stage 2 — uses CSS gradient visuals
+// ProjectCard — Upgraded with real image support, richer visuals
 // ─────────────────────────────────────────────────────────────────────────────
 'use client'
 
 import { useRef } from 'react'
-import Link from 'next/link'
+import Image from 'next/image'
 import { motion, useMotionValue, useTransform } from 'framer-motion'
 import type { Project } from '@/types'
 import styles from './ProjectCard.module.css'
 
-// Map theme name to CSS variable override for accent color on cards
 const themeColors: Record<string, string> = {
   lime:   '#C8FF00',
   pink:   '#FF2D78',
@@ -35,7 +28,6 @@ interface ProjectCardProps {
 export function ProjectCard({ project, index, variant = 'default' }: ProjectCardProps) {
   const cardRef = useRef<HTMLAnchorElement>(null)
 
-  // Mouse-position based card tilt via Framer Motion
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
 
@@ -76,25 +68,46 @@ export function ProjectCard({ project, index, variant = 'default' }: ProjectCard
       viewport={{ once: true, margin: '-10%' }}
       transition={{ duration: 0.8, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
     >
-      {/* Visual area — CSS gradient placeholder */}
+      {/* Visual area */}
       <div className={styles.visual}>
-        <div className={styles.visualBg} />
+        {project.image ? (
+          <>
+            <Image
+              src={project.image}
+              alt={project.imageAlt ?? project.title}
+              fill
+              className={styles.visualImage}
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
+            />
+            {/* Overlay gradient for readability */}
+            <div className={styles.visualOverlay} />
+          </>
+        ) : (
+          <>
+            <div className={styles.visualBg} />
+            {/* Upcoming project pattern */}
+            <div className={styles.upcomingPattern} aria-hidden="true">
+              <span className={styles.upcomingLabel}>Coming Soon</span>
+            </div>
+          </>
+        )}
         <div className={styles.visualGlow} />
-        {/* Category tag inside image area */}
+
+        {/* Category tag */}
         <span className={`text-label ${styles.categoryTag}`}>
           {project.category}
         </span>
+
+        {/* View arrow — appears on hover */}
+        <div className={styles.viewArrow} aria-hidden="true">↗</div>
       </div>
 
       {/* Meta bar */}
       <div className={styles.meta}>
-        {/* Left: number + title */}
         <div className={styles.metaLeft}>
           <span className={`text-label ${styles.number}`}>{project.number}</span>
           <h3 className={`text-h3 ${styles.title}`}>{project.title}</h3>
         </div>
-
-        {/* Right: year */}
         <span className={`text-label ${styles.year}`}>{project.year}</span>
       </div>
 
@@ -105,7 +118,7 @@ export function ProjectCard({ project, index, variant = 'default' }: ProjectCard
         ))}
       </div>
 
-      {/* Hover line accent */}
+      {/* Hover accent line */}
       <div className={styles.accentLine} aria-hidden="true" />
     </motion.a>
   )

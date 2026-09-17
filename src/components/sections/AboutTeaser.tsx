@@ -54,7 +54,6 @@ export function AboutTeaser() {
   return (
     <section className={styles.section} aria-labelledby="about-heading">
       <div className={`container ${styles.inner}`}>
-        <span className={styles.bgText} aria-hidden="true">Aman Bangre</span>
 
         <div className={styles.content}>
           <Reveal y={30}>
@@ -63,13 +62,13 @@ export function AboutTeaser() {
 
           <Reveal y={50} delay={0.1}>
             <h2 id="about-heading" className={`text-h1 ${styles.headline}`}>
-              I am curious about <span style={{ color: '#C8FF00' }}>what could be.</span>
+              I am curious about <span className={styles.italic}>what could be.</span>
             </h2>
           </Reveal>
 
           <Reveal y={30} delay={0.2}>
             <p className={`text-body-lg ${styles.copy}`}>
-              I am a mechanical engineering student who likes to explore ideas, build things, and understand how they work. From engineering and simulation to space, sustainability, and technology, the goal is simple — keep learning, keep creating, and build something that matters.
+              A mechanical engineering student who explores ideas, builds things, and asks "why not?" From CFD simulations to gesture-piloted drones — the goal is simple: keep learning, keep creating, and build something that actually matters.
             </p>
           </Reveal>
 

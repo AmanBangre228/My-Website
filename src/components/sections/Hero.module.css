@@ -1,4 +1,4 @@
-/* Hero Section Styles */
+/* Hero Section Styles — Upgraded */
 
 .hero {
   position: relative;
@@ -10,30 +10,44 @@
   overflow: hidden;
 }
 
-/* ── Ambient glow behind headline ────────────────────────────────────────── */
+/* ── Ambient glows ──────────────────────────────────────────────────────────── */
 .ambientGlow {
   position: absolute;
   top: -20%;
   right: -10%;
-  width: 60vw;
-  height: 60vw;
+  width: 65vw;
+  height: 65vw;
   max-width: 900px;
   max-height: 900px;
-  background: radial-gradient(circle at center, var(--color-glow) 0%, transparent 70%);
+  background: radial-gradient(circle at center, var(--color-glow) 0%, transparent 65%);
   border-radius: 50%;
   pointer-events: none;
   transition: background var(--transition-theme);
   will-change: transform;
 }
 
-/* ── Interactive orb ─────────────────────────────────────────────────────── */
+.ambientGlow2 {
+  position: absolute;
+  bottom: -15%;
+  left: -5%;
+  width: 40vw;
+  height: 40vw;
+  max-width: 600px;
+  max-height: 600px;
+  background: radial-gradient(circle at center, color-mix(in srgb, var(--color-primary) 5%, transparent) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: background var(--transition-theme);
+}
+
+/* ── Primary orb ─────────────────────────────────────────────────────────── */
 .orb {
   position: absolute;
   right: 8%;
   top: 50%;
   transform: translateY(-50%);
-  width: clamp(200px, 28vw, 500px);
-  height: clamp(200px, 28vw, 500px);
+  width: clamp(240px, 30vw, 520px);
+  height: clamp(240px, 30vw, 520px);
   pointer-events: none;
   will-change: transform;
 
@@ -51,7 +65,7 @@
     var(--color-primary) 0%,
     transparent 65%
   );
-  opacity: 0.15;
+  opacity: 0.18;
   transition: background var(--transition-theme);
   animation: orbFloat 6s ease-in-out infinite;
   will-change: transform;
@@ -62,14 +76,52 @@
   inset: 0;
   border-radius: 50%;
   border: 1px solid var(--color-primary);
-  opacity: 0.2;
+  opacity: 0.15;
   transition: border-color var(--transition-theme);
   animation: orbFloat 6s ease-in-out infinite reverse;
 }
 
+.orbRing2 {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+  opacity: 0.6;
+  transition: border-color var(--transition-theme);
+  animation: orbFloat 9s ease-in-out infinite;
+}
+
+/* ── Secondary orb (bottom left, counter-moves) ─────────────────────────── */
+.orb2 {
+  position: absolute;
+  left: -5%;
+  bottom: 15%;
+  width: clamp(120px, 15vw, 280px);
+  height: clamp(120px, 15vw, 280px);
+  pointer-events: none;
+  will-change: transform;
+
+  @media (max-width: 1024px) {
+    display: none;
+  }
+}
+
+.orb2Inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 60% 40%,
+    color-mix(in srgb, var(--color-primary) 20%, transparent) 0%,
+    transparent 70%
+  );
+  animation: orbFloat 8s ease-in-out infinite 2s;
+  will-change: transform;
+}
+
 @keyframes orbFloat {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  50%       { transform: translateY(-20px) rotate(3deg); }
+  50%       { transform: translateY(-24px) rotate(4deg); }
 }
 
 /* ── Content layout ──────────────────────────────────────────────────────── */
@@ -84,20 +136,24 @@
   z-index: 1;
 }
 
-.label {
-  color: var(--color-primary);
+/* ── Label row ───────────────────────────────────────────────────────────── */
+.labelRow {
   display: flex;
   align-items: center;
   gap: var(--space-md);
 }
 
-.label::before {
-  content: '';
+.labelLine {
   display: inline-block;
-  width: 24px;
+  width: 32px;
   height: 1px;
   background: var(--color-primary);
   transition: background-color var(--transition-theme);
+  flex-shrink: 0;
+}
+
+.label {
+  color: var(--color-primary);
 }
 
 /* ── Headline ────────────────────────────────────────────────────────────── */
@@ -115,20 +171,24 @@
 .headlineWords {
   display: flex;
   flex-direction: column;
-  gap: 0.1em;
+  gap: 0.04em;
 }
 
-/* Each word needs overflow:hidden to clip the Y reveal animation */
 .wordWrapper {
   display: inline-block;
   overflow: hidden;
   padding-bottom: 0.05em;
 }
 
+/* Second line is slightly indented for visual interest */
+.wordWrapperIndent {
+  padding-left: clamp(1rem, 4vw, 6rem);
+}
+
 .word {
   display: inline-block;
   transform-origin: bottom;
-  padding-right: 0.2em; /* Push the right boundary out so wide glyphs aren't clipped */
+  padding-right: 0.2em;
 }
 
 /* ── Bottom section ──────────────────────────────────────────────────────── */
@@ -144,12 +204,12 @@
 }
 
 .copy {
-  max-width: 600px;
+  max-width: 520px;
   color: var(--color-muted);
   font-family: var(--font-body);
   font-weight: 300;
-  font-size: clamp(1.2rem, 2.5vw, 2rem);
-  line-height: 1.4;
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  line-height: 1.5;
 }
 
 /* ── CTAs ────────────────────────────────────────────────────────────────── */
@@ -173,13 +233,13 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0.85rem 1.75rem;
+  padding: 0.9rem 2rem;
   background: var(--color-primary);
   color: var(--color-bg);
   font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   border-radius: var(--radius-full);
   transition:
@@ -189,7 +249,7 @@
 }
 
 .ctaLink:hover {
-  box-shadow: 0 0 32px var(--color-glow-strong);
+  box-shadow: 0 0 40px var(--color-glow-strong), 0 8px 32px rgba(0,0,0,0.3);
 }
 
 .ctaArrow {
@@ -209,30 +269,31 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0.85rem 1.75rem;
+  padding: 0.9rem 2rem;
   border: 1px solid var(--color-border);
   color: var(--color-muted);
   font-family: var(--font-body);
-  font-size: 0.82rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   border-radius: var(--radius-full);
   transition:
     color var(--transition-base),
-    border-color var(--transition-base);
+    border-color var(--transition-base),
+    background var(--transition-base);
 }
 
 .ctaLinkSecondary:hover {
   color: var(--color-fg);
-  border-color: var(--color-fg);
+  border-color: rgba(247, 247, 242, 0.3);
+  background: rgba(247, 247, 242, 0.04);
 }
 
 /* ── Scroll indicator ────────────────────────────────────────────────────── */
 .scrollIndicator {
   position: absolute;
-  /* Anchor to the viewport bottom minus stats strip height (~120px) */
-  bottom: calc(var(--stats-strip-h, 120px) + 1.5rem);
+  bottom: calc(var(--stats-strip-h, 140px) + 1.5rem);
   left: var(--gutter);
   display: flex;
   flex-direction: column;
@@ -248,7 +309,7 @@
 
 .scrollLine {
   width: 1px;
-  height: 48px;
+  height: 56px;
   background: var(--color-border);
   position: relative;
   overflow: hidden;
@@ -262,10 +323,10 @@
   width: 100%;
   height: 100%;
   background: var(--color-primary);
-  animation: scrollScroll 1.8s var(--ease-out-expo) infinite;
+  animation: scrollAnim 1.8s var(--ease-out-expo) infinite;
 }
 
-@keyframes scrollScroll {
+@keyframes scrollAnim {
   0%   { top: -100%; }
   50%  { top: 0%; }
   100% { top: 100%; }
@@ -289,15 +350,15 @@
 
   @media (max-width: 480px) {
     gap: var(--space-xl);
+    flex-wrap: wrap;
   }
 }
 
 .stat {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: var(--space-xs);
+  align-items: flex-start;
+  gap: 4px;
   transition: transform var(--transition-base);
   cursor: default;
 }
@@ -314,12 +375,11 @@
 .statValue {
   color: var(--color-fg);
   font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 1.2em;
+  line-height: 1.1;
 }
 
-.infinity {
-  transform: scale(1.8) translateY(-2px);
+.statSub {
+  color: var(--color-muted);
+  opacity: 0.7;
+  margin-top: 2px;
 }

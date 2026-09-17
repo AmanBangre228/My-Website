@@ -22,6 +22,8 @@ export interface Project {
   description: string
   theme: ThemeName
   tags: string[]
+  image?: string        // path to project image in /public
+  imageAlt?: string     // accessible alt text for the image
 }
 
 /** Props for components that accept a className override */

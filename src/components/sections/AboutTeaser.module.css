@@ -1,10 +1,26 @@
-/* AboutTeaser Section Styles */
+/* AboutTeaser Section Styles — Upgraded editorial layout */
 
 .section {
   position: relative;
   padding-block: var(--space-3xl);
   overflow: hidden;
   border-top: 1px solid var(--color-border);
+}
+
+/* Accent glow top-right */
+.section::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 40vw;
+  height: 40vw;
+  max-width: 500px;
+  max-height: 500px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 6%, transparent) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: background var(--transition-theme);
 }
 
 .inner {
@@ -19,26 +35,6 @@
     grid-template-columns: 1fr;
     gap: var(--space-xl);
   }
-}
-
-/* Large decorative background text */
-.bgText {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-family: var(--font-name);
-  font-size: clamp(12rem, 28vw, 28rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  text-transform: uppercase;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--color-border);
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-  opacity: 0.5;
 }
 
 /* ── Content left ────────────────────────────────────────────────────────── */
@@ -76,6 +72,8 @@
 .copy {
   color: var(--color-muted);
   max-width: 480px;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.7;
 }
 
 .cta {
@@ -87,12 +85,12 @@
   align-items: center;
   gap: 12px;
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-fg);
-  padding-bottom: 6px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--color-border);
   transition: color var(--transition-base), border-color var(--transition-base);
 }
@@ -107,7 +105,7 @@
 }
 
 .ctaLink:hover .arrow {
-  transform: translateX(6px);
+  transform: translateX(8px);
 }
 
 /* ── Capabilities right ──────────────────────────────────────────────────── */
@@ -123,7 +121,7 @@
 
 .capLabel {
   color: var(--color-muted);
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
 }
 
 .capItem {
@@ -132,11 +130,32 @@
   gap: var(--space-md);
   padding-block: var(--space-md);
   border-bottom: 1px solid var(--color-border);
-  transition: border-color var(--transition-base);
+  transition:
+    border-color var(--transition-base),
+    padding-left var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Accent fill on hover */
+.capItem::before {
+  content: '';
+  position: absolute;
+  left: -100%;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--color-primary);
+  transition: left var(--transition-base);
 }
 
 .capItem:hover {
-  border-color: var(--color-primary);
+  border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  padding-left: 12px;
+}
+
+.capItem:hover::before {
+  left: 0;
 }
 
 .capNum {
@@ -147,5 +166,10 @@
 
 .capName {
   color: var(--color-fg);
-  font-size: 1rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  transition: color var(--transition-base);
+}
+
+.capItem:hover .capName {
+  color: var(--color-fg);
 }

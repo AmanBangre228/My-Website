@@ -1,6 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Hero Section — Full-viewport cinematic opening
-// Stage 3 additions: GSAP ScrollTrigger parallax on orb + ambient glow
 // ─────────────────────────────────────────────────────────────────────────────
 'use client'
 
@@ -18,8 +17,8 @@ const containerVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.2,
+      staggerChildren: 0.1,
+      delayChildren: 0.3,
     },
   },
 }
@@ -31,16 +30,17 @@ const wordVariants = {
     y: '0%',
     rotateX: 0,
     transition: {
-      duration: 0.9,
+      duration: 1.0,
       ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
     },
   },
 }
 
-const headlineWords = ['Hello', 'World!']
+const headlineLines = ['Aman', 'Bangre.']
 
 export function Hero() {
   const orbRef      = useRef<HTMLDivElement>(null)
+  const orb2Ref     = useRef<HTMLDivElement>(null)
   const glowRef     = useRef<HTMLDivElement>(null)
   const statsRef    = useRef<HTMLDivElement>(null)
   const sectionRef  = useRef<HTMLElement>(null)
@@ -48,14 +48,17 @@ export function Hero() {
 
   // ── Mouse parallax on orb — use quickSetter to avoid creating a tween per event
   useEffect(() => {
-    const orb = orbRef.current
+    const orb  = orbRef.current
+    const orb2 = orb2Ref.current
     if (!orb) return
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced) return
 
-    const setX = gsap.quickSetter(orb, 'x', 'px')
-    const setY = gsap.quickSetter(orb, 'y', 'px')
+    const setX  = gsap.quickSetter(orb,  'x', 'px')
+    const setY  = gsap.quickSetter(orb,  'y', 'px')
+    const setX2 = orb2 ? gsap.quickSetter(orb2, 'x', 'px') : null
+    const setY2 = orb2 ? gsap.quickSetter(orb2, 'y', 'px') : null
     let targetX = 0, targetY = 0
     let rafId = 0
 
@@ -66,7 +69,6 @@ export function Hero() {
       targetY = ny * 30
     }
 
-    // Lerp in RAF instead of spawning a GSAP tween per event
     let currentX = 0, currentY = 0
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t
     const tick = () => {
@@ -74,6 +76,8 @@ export function Hero() {
       currentY = lerp(currentY, targetY, 0.06)
       setX(currentX)
       setY(currentY)
+      if (setX2) setX2(currentX * -0.4)
+      if (setY2) setY2(currentY * -0.4)
       rafId = requestAnimationFrame(tick)
     }
     rafId = requestAnimationFrame(tick)
@@ -140,24 +144,33 @@ export function Hero() {
 
   return (
     <section ref={sectionRef} className={styles.hero} aria-label="Hero — Introduction">
+      {/* Ambient glows */}
       <div ref={glowRef} className={styles.ambientGlow} aria-hidden="true" />
+      <div className={styles.ambientGlow2} aria-hidden="true" />
 
+      {/* Primary orb */}
       <div ref={orbRef} className={styles.orb} aria-hidden="true">
         <div className={styles.orbInner} />
         <div className={styles.orbRing} />
+        <div className={styles.orbRing2} />
+      </div>
+      {/* Secondary counter-orb */}
+      <div ref={orb2Ref} className={styles.orb2} aria-hidden="true">
+        <div className={styles.orb2Inner} />
       </div>
 
       <div ref={contentRef} className={`container ${styles.content}`}>
-        <motion.p
-          className={`text-label ${styles.label}`}
+        <motion.div
+          className={styles.labelRow}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] as [number,number,number,number] }}
         >
-          Mechanical Engineer
-        </motion.p>
+          <span className={styles.labelLine} aria-hidden="true" />
+          <p className={`text-label ${styles.label}`}>Engineer · Builder · Dreamer</p>
+        </motion.div>
 
-        <h1 className={styles.headline} aria-label="I AM AMAN BANGRE.">
+        <h1 className={styles.headline} aria-label="Aman Bangre.">
           <motion.span
             className={styles.headlineWords}
             variants={containerVariants}
@@ -165,10 +178,10 @@ export function Hero() {
             animate="visible"
             aria-hidden="true"
           >
-            {headlineWords.map((word) => (
-              <span key={word} className={styles.wordWrapper}>
+            {headlineLines.map((line, i) => (
+              <span key={line} className={`${styles.wordWrapper} ${i === 1 ? styles.wordWrapperIndent : ''}`}>
                 <motion.span className={`text-display ${styles.word}`} variants={wordVariants}>
-                  {word}
+                  {line}
                 </motion.span>
               </span>
             ))}
@@ -179,10 +192,10 @@ export function Hero() {
           className={styles.bottom}
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.9, ease: [0.16, 1, 0.3, 1] as [number,number,number,number] }}
+          transition={{ duration: 0.8, delay: 1.0, ease: [0.16, 1, 0.3, 1] as [number,number,number,number] }}
         >
           <p className={styles.copy}>
-            I want to build things that make humanity’s future a little better.
+            I want to build things that make humanity's future a little better.
           </p>
           <div className={styles.ctas}>
             <MagneticButton strength={0.3} className={styles.ctaPrimary}>
@@ -193,7 +206,7 @@ export function Hero() {
             </MagneticButton>
             <MagneticButton strength={0.2} className={styles.ctaSecondary}>
               <Link href="/about" className={styles.ctaLinkSecondary}>
-                Our Studio
+                About Me
               </Link>
             </MagneticButton>
           </div>
@@ -204,25 +217,27 @@ export function Hero() {
         className={styles.scrollIndicator}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.6, duration: 0.8 }}
+        transition={{ delay: 1.8, duration: 0.8 }}
         aria-label="Scroll to explore"
       >
         <div className={styles.scrollLine} aria-hidden="true" />
         <span className={`text-label ${styles.scrollLabel}`}>Scroll</span>
       </motion.div>
 
-      {/* Stats strip — scroll-revealed by GSAP */}
+      {/* Stats strip */}
       <div ref={statsRef} className={`container ${styles.stats}`}>
         {[
-          { value: '3+', label: 'Projects' },
-          { value: '∞',  label: 'Ideas' },
-          { value: '20', label: 'Years age' },
-        ].map(({ value, label }) => (
+          { value: '3+',    label: 'Projects',    sub: 'Completed & Ongoing' },
+          { value: '2026',  label: 'Active Year',  sub: 'Building right now'  },
+          { value: 'India', label: 'Based In',     sub: 'Open to ideas anywhere' },
+        ].map(({ value, label, sub }) => (
           <div key={label} className={styles.stat} data-stat>
-            <span className={`text-h2 ${styles.statValue} ${value === '∞' ? styles.infinity : ''}`}>{value}</span>
+            <span className={`text-h2 ${styles.statValue}`}>{value}</span>
             <span className="text-label text-muted">{label}</span>
+            <span className={`text-caption ${styles.statSub}`}>{sub}</span>
           </div>
         ))}
-      </div>    </section>
+      </div>
+    </section>
   )
 }

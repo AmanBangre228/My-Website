@@ -1,4 +1,4 @@
-/* ProjectCard Styles */
+/* ProjectCard Styles — Upgraded with real image support */
 
 /* ── Base card ───────────────────────────────────────────────────────────── */
 .card {
@@ -9,18 +9,16 @@
   text-decoration: none;
   cursor: none;
   perspective: 800px;
-
-  /* Accent color is set as a CSS variable per card via inline style */
   --accent: var(--color-primary);
 }
 
 /* Variant: large (featured) */
 .large .visual {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
 }
 
 .default .visual {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
 }
 
 /* ── Visual area ─────────────────────────────────────────────────────────── */
@@ -30,10 +28,40 @@
   border-radius: var(--radius-md);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  transition: border-color var(--transition-base), transform var(--transition-base);
+  transition: border-color var(--transition-base), transform var(--transition-slow);
 }
 
-/* Shimmer light sweep on hover */
+/* Real project image */
+.visualImage {
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out-expo), filter 0.4s ease;
+  filter: saturate(0.85) brightness(0.92);
+}
+
+.card:hover .visualImage {
+  transform: scale(1.05);
+  filter: saturate(1.05) brightness(0.98);
+}
+
+/* Dark gradient overlay for readability */
+.visualOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(5, 5, 5, 0.7) 0%,
+    rgba(5, 5, 5, 0.1) 50%,
+    transparent 100%
+  );
+  z-index: 1;
+  transition: opacity var(--transition-base);
+}
+
+.card:hover .visualOverlay {
+  opacity: 0.7;
+}
+
+/* Shimmer sweep on hover */
 .visual::after {
   content: '';
   position: absolute;
@@ -41,13 +69,13 @@
   background: linear-gradient(
     105deg,
     transparent 30%,
-    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.04) 50%,
     transparent 70%
   );
   transform: translateX(-100%);
-  transition: transform 0.6s ease;
+  transition: transform 0.7s ease;
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
 
 .card:hover .visual::after {
@@ -56,10 +84,10 @@
 
 .card:hover .visual {
   border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
-/* Abstract CSS gradient "image" — each project has its own accent */
+/* CSS gradient "image" for projects without a real image */
 .visualBg {
   position: absolute;
   inset: 0;
@@ -75,6 +103,36 @@
   transform: scale(1.06);
 }
 
+/* Upcoming project pattern overlay */
+.upcomingPattern {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(247, 247, 242, 0.02) 20px,
+      rgba(247, 247, 242, 0.02) 21px
+    );
+  z-index: 1;
+}
+
+.upcomingLabel {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+}
+
 /* Additional glow layer */
 .visualGlow {
   position: absolute;
@@ -83,27 +141,56 @@
   width: 60%;
   height: 60%;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 25%, transparent), transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%);
   opacity: 0;
   transition: opacity var(--transition-slow);
   filter: blur(40px);
+  z-index: 2;
+  pointer-events: none;
 }
 
 .card:hover .visualGlow {
   opacity: 1;
 }
 
+/* Category tag */
 .categoryTag {
   position: absolute;
   top: var(--space-md);
   left: var(--space-md);
-  background: rgba(5, 5, 5, 0.7);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(5, 5, 5, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--accent);
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: var(--radius-full);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  z-index: 4;
+}
+
+/* View arrow on hover */
+.viewArrow {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  opacity: 0;
+  transform: scale(0.7) rotate(-45deg);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+  z-index: 4;
+}
+
+.card:hover .viewArrow {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
 }
 
 /* ── Meta bar ────────────────────────────────────────────────────────────── */
@@ -135,6 +222,7 @@
 
 .year {
   color: var(--color-muted);
+  text-align: right;
 }
 
 /* ── Tags ────────────────────────────────────────────────────────────────── */
