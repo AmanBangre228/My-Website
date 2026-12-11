@@ -1,0 +1,871 @@
+.desktop {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--wallpaper-bg);
+  user-select: none;
+  transition: background 0.45s ease;
+}
+
+.wallpaperSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rocketFloat {
+  animation: rocketHover 6s ease-in-out infinite;
+  transform-origin: 1205px 340px;
+}
+
+@keyframes rocketHover {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(4px, -12px);
+  }
+}
+
+.starTwinkle {
+  animation: twinkle 4.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.starTwinkleDelay {
+  animation: twinkle 5.4s ease-in-out 1.4s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.52;
+    transform: scale(0.92);
+  }
+}
+
+/* Refresh flash overlay */
+.refreshFlash {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+/* Clean Desktop Greeting */
+.desktopHero {
+  position: absolute;
+  inset: 0;
+  bottom: 84px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  padding: 24px;
+}
+
+.desktopHeroTitle {
+  font-family: var(--font-retro), cursive;
+  font-size: clamp(50px, 7.2vw, 90px);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  color: #faf4e6;
+  text-shadow:
+    3px 3px 0 #242220,
+    6px 6px 0 #d1532b,
+    0 12px 28px rgba(14, 34, 48, 0.35);
+}
+
+.desktopHeroSecond {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-retro), cursive;
+  font-size: clamp(36px, 5.2vw, 66px);
+  color: #f5ecd7;
+  text-shadow:
+    3px 3px 0 #242220,
+    6px 6px 0 var(--win-accent),
+    0 10px 24px rgba(14, 34, 48, 0.35);
+}
+
+/* Left Desktop Icons */
+.iconRail {
+  position: absolute;
+  top: 24px;
+  left: 22px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.desktopIcon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 78px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.desktopIcon:hover {
+  transform: translateY(-2px);
+  background: rgba(250, 244, 230, 0.16);
+  border-color: rgba(250, 244, 230, 0.42);
+}
+
+.desktopIconActive {
+  background: rgba(250, 244, 230, 0.22);
+  border-color: var(--win-accent);
+}
+
+.iconBox {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  background: var(--win-surface);
+  border: 1.5px solid var(--win-border);
+  box-shadow: 0 6px 16px rgba(12, 30, 42, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--win-ink);
+}
+
+.iconLabel {
+  font-family: var(--font-xp);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #faf4e6;
+  text-shadow: 0 1px 4px rgba(12, 30, 42, 0.72);
+  text-align: center;
+}
+
+/* Floating Multi-Window Layer */
+.windowLayer {
+  position: fixed;
+  inset: 0;
+  bottom: 78px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.osWindow {
+  position: absolute;
+  pointer-events: auto;
+  background: var(--win-surface);
+  color: var(--win-ink);
+  border-radius: 14px;
+  border: 1.5px solid var(--win-border);
+  box-shadow: 0 22px 58px rgba(10, 24, 34, 0.38);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.osWindowFocused {
+  border-color: var(--win-accent);
+  box-shadow: 0 28px 70px rgba(10, 24, 34, 0.48);
+}
+
+.osWindowMax {
+  top: 10px !important;
+  left: 12px !important;
+  width: calc(100vw - 24px) !important;
+  height: calc(100vh - 92px) !important;
+  border-radius: 12px;
+}
+
+/* Windows-style Title Bar (NO 3 dots) */
+.titleBar {
+  height: 40px;
+  background: var(--win-titlebar);
+  padding: 0 0 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  cursor: grab;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.titleBar:active {
+  cursor: grabbing;
+}
+
+.titleLeft {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--win-title-ink);
+}
+
+.titleBadge {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.windowTitle {
+  font-family: var(--font-xp-title);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--win-title-ink);
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
+}
+
+.winControls {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.winCtrlBtn {
+  width: 44px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--win-title-ink);
+  transition: background-color 0.14s ease;
+}
+
+.winCtrlBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.winCtrlClose:hover {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+/* Windows File Explorer Toolbar */
+.explorerToolbar {
+  height: 42px;
+  background: var(--win-surface-alt);
+  border-bottom: 1px solid var(--win-border);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.navArrows {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navArrowBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--win-ink);
+  transition: background-color 0.14s ease;
+}
+
+.navArrowBtn:hover:not(:disabled) {
+  background: var(--win-hover);
+}
+
+.navArrowBtn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.addressBar {
+  flex: 1;
+  height: 29px;
+  background: var(--win-input);
+  border: 1px solid var(--win-border);
+  border-radius: 6px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--win-muted);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.crumbBtn {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--win-ink);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.crumbBtn:hover {
+  background: var(--win-hover);
+}
+
+.explorerSearch {
+  width: 175px;
+  height: 29px;
+  background: var(--win-input);
+  border: 1px solid var(--win-border);
+  border-radius: 6px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.explorerSearch input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--win-ink);
+}
+
+/* Explorer Split Body */
+.explorerBody {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 192px;
+  background: var(--win-surface-alt);
+  border-right: 1px solid var(--win-border);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sidebarGroup {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--win-muted);
+  padding: 8px 10px 4px;
+}
+
+.sidebarItem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--win-ink);
+  text-align: left;
+  border-left: 3px solid transparent;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.sidebarItem:hover {
+  background: var(--win-hover);
+}
+
+.sidebarItemActive {
+  background: var(--win-hover);
+  border-left-color: var(--win-accent);
+  font-weight: 600;
+}
+
+.mainPane {
+  flex: 1;
+  padding: 20px 24px 24px;
+  overflow-y: auto;
+  background: var(--win-surface);
+}
+
+.statusBar {
+  height: 27px;
+  background: var(--win-surface-alt);
+  border-top: 1px solid var(--win-border);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--win-muted);
+  flex-shrink: 0;
+}
+
+/* Content Styles */
+.sectionTitle {
+  font-family: var(--font-retro), cursive;
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--win-ink);
+  margin-bottom: 4px;
+}
+
+.sectionSub {
+  font-size: 13.5px;
+  color: var(--win-muted);
+  margin-bottom: 18px;
+}
+
+.folderGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 14px;
+}
+
+.folderCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--win-surface-alt);
+  border: 1.5px solid var(--win-border);
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.folderCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--win-accent);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
+}
+
+.folderIconBadge {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.folderName {
+  font-family: var(--font-hand);
+  font-size: 21px;
+  line-height: 1.1;
+  color: var(--win-ink);
+}
+
+.folderMeta {
+  font-size: 12px;
+  color: var(--win-muted);
+}
+
+/* Centered Project Media Stage */
+.mediaStage {
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+  background: #121417;
+  border: 1.5px solid var(--win-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.mediaStage img,
+.mediaStage video {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.thumbStrip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.thumbBtn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background: var(--win-surface-alt);
+  border: 1.5px solid var(--win-border);
+  color: var(--win-ink);
+  transition: all 0.15s ease;
+}
+
+.thumbBtn:hover {
+  border-color: var(--win-accent);
+}
+
+.thumbBtnActive {
+  background: var(--win-accent);
+  color: var(--win-accent-ink);
+  border-color: var(--win-accent);
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.metricCard {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--win-surface-alt);
+  border: 1px solid var(--win-border);
+}
+
+.metricValue {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  color: var(--win-accent);
+}
+
+.metricLabel {
+  font-size: 11.5px;
+  color: var(--win-muted);
+}
+
+.bulletList {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--win-ink);
+}
+
+/* Cards & Resume */
+.sheetStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cardBlock {
+  padding: 15px 16px;
+  border-radius: 12px;
+  background: var(--win-surface-alt);
+  border: 1px solid var(--win-border);
+}
+
+.cardHeading {
+  font-family: var(--font-retro), cursive;
+  font-size: 19px;
+  color: var(--win-accent);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resumeRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.primaryText {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--win-ink);
+}
+
+.metaText {
+  font-size: 12.5px;
+  color: var(--win-muted);
+}
+
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skillPill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: var(--win-surface);
+  border: 1.5px solid var(--win-border);
+  color: var(--win-ink);
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.contactCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--win-surface-alt);
+  border: 1.5px solid var(--win-border);
+  text-align: left;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.contactCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--win-accent);
+}
+
+/* Settings Panel */
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.optionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.optionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--win-surface);
+  border: 1.5px solid var(--win-border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--win-ink);
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.optionBtn:hover {
+  transform: translateY(-1px);
+  border-color: var(--win-accent);
+}
+
+.optionBtnActive {
+  background: var(--win-accent);
+  color: var(--win-accent-ink);
+  border-color: var(--win-accent);
+}
+
+.swatchDot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+/* Windows Right-Click Context Menu */
+.contextMenu {
+  position: fixed;
+  z-index: 80;
+  min-width: 210px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--win-surface);
+  border: 1.5px solid var(--win-border);
+  box-shadow: 0 18px 44px rgba(10, 24, 34, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contextItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--win-ink);
+  text-align: left;
+  transition: background-color 0.12s ease;
+}
+
+.contextItem:hover {
+  background: var(--win-hover);
+}
+
+.contextDivider {
+  height: 1px;
+  background: var(--win-border);
+  margin: 4px 6px;
+}
+
+/* Centered Floating Hovering Taskbar (NO bottom-right dots!) */
+.taskbarWrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 14px;
+}
+
+.taskbar {
+  pointer-events: auto;
+  height: 56px;
+  background: var(--win-taskbar);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid var(--win-border);
+  border-radius: 999px;
+  box-shadow: 0 14px 36px rgba(10, 24, 34, 0.3);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.taskbar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(10, 24, 34, 0.36);
+}
+
+.taskBtn {
+  position: relative;
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  color: var(--win-ink);
+  font-family: var(--font-xp);
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), background-color 0.16s ease;
+}
+
+.taskBtn:hover {
+  transform: translateY(-4px) scale(1.04);
+  background: var(--win-hover);
+}
+
+.taskBtnOpen {
+  background: var(--win-hover);
+}
+
+.taskBtnFocused {
+  background: var(--win-accent);
+  color: var(--win-accent-ink);
+}
+
+.taskDot {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--win-accent);
+}
+
+.taskBtnFocused .taskDot {
+  background: var(--win-accent-ink);
+}
+
+.taskDivider {
+  width: 1px;
+  height: 24px;
+  background: var(--win-border);
+  margin: 0 4px;
+}
+
+.clock {
+  font-family: var(--font-hand);
+  font-size: 21px;
+  color: var(--win-ink);
+  padding: 0 8px 0 4px;
+}
+
+@media (max-width: 820px) {
+  .iconRail {
+    top: 12px;
+    left: 12px;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .sidebar,
+  .explorerSearch,
+  .taskBtnLabel {
+    display: none;
+  }
+
+  .osWindow {
+    left: 10px !important;
+    top: 84px !important;
+    width: calc(100vw - 20px) !important;
+    height: calc(100vh - 166px) !important;
+  }
+
+  .mediaStage {
+    height: 220px;
+  }
+}
