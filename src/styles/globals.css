@@ -27,7 +27,7 @@ body {
   overflow: hidden;
   background-color: var(--sky-blue);
   color: var(--ink);
-  font-family: var(--font-xp);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

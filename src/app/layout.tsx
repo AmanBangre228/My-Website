@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Shrikhand, Patrick_Hand } from "next/font/google";
+import { Shrikhand, Patrick_Hand, Plus_Jakarta_Sans } from "next/font/google";
 import "@/styles/globals.css";
 
 const shrikhand = Shrikhand({
@@ -16,6 +16,13 @@ const patrickHand = Patrick_Hand({
   display: "swap",
 });
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Aman Bangre — Mechanical Engineer",
   description:
@@ -28,7 +35,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${shrikhand.variable} ${patrickHand.variable}`}>
+    <html
+      lang="en"
+      className={`${shrikhand.variable} ${patrickHand.variable} ${plusJakarta.variable}`}
+    >
       <body>{children}</body>
     </html>
   );
