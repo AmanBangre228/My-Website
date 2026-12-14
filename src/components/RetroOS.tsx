@@ -40,14 +40,7 @@ const Hero3DText = dynamic(() => import("./Hero3DText"), { ssr: false });
 
 type AppId = "explorer" | "about" | "resume" | "contact" | "settings";
 type ExplorerRoute = "projects" | "wing" | "datacenter" | "drone";
-type WallpaperId =
-  | "meadow"
-  | "aurora"
-  | "sakura"
-  | "autumn"
-  | "retro"
-  | "orbit"
-  | "sunset";
+type WallpaperId = "totoro" | "retro" | "orbit" | "sunset";
 type ThemeMode = "warm" | "bright" | "dark";
 
 interface WindowState {
@@ -79,31 +72,12 @@ interface ProjectData {
 
 const WALLPAPERS: Record<
   WallpaperId,
-  { name: string; bg: string; video?: string; poster?: string }
+  { name: string; bg: string; image?: string }
 > = {
-  meadow: {
-    name: "Meadow",
-    bg: "#0b1624",
-    video: "/wallpapers/meadow.mp4",
-    poster: "/wallpapers/meadow.jpg",
-  },
-  aurora: {
-    name: "Aurora",
-    bg: "#07131c",
-    video: "/wallpapers/aurora.mp4",
-    poster: "/wallpapers/aurora.jpg",
-  },
-  sakura: {
-    name: "Sakura",
-    bg: "#120d16",
-    video: "/wallpapers/sakura.mp4",
-    poster: "/wallpapers/sakura.jpg",
-  },
-  autumn: {
-    name: "Autumn",
-    bg: "#1b0e0a",
-    video: "/wallpapers/autumn.mp4",
-    poster: "/wallpapers/autumn.jpg",
+  totoro: {
+    name: "Totoro",
+    bg: "#2b7eb3",
+    image: "/wallpapers/totoro.jpg",
   },
   retro: {
     name: "Sky",
@@ -439,7 +413,7 @@ export default function RetroOS() {
 
   // Customization state
   const [themeMode, setThemeMode] = useState<ThemeMode>("dark");
-  const [wallpaper, setWallpaper] = useState<WallpaperId>("meadow");
+  const [wallpaper, setWallpaper] = useState<WallpaperId>("totoro");
   const [accentIdx, setAccentIdx] = useState(0);
   const [motionEnabled, setMotionEnabled] = useState(true);
   const [grainEnabled, setGrainEnabled] = useState(true);
@@ -658,29 +632,14 @@ export default function RetroOS() {
         )}
       </AnimatePresence>
 
-      {/* Live Video Wallpaper or Retro-Futuristic SVG Wallpaper */}
-      {WALLPAPERS[wallpaper].video ? (
+      {/* Image Wallpaper or Retro-Futuristic SVG Wallpaper */}
+      {WALLPAPERS[wallpaper].image ? (
         <div className={styles.wallpaperVideoWrap} aria-hidden="true">
-          {motionEnabled ? (
-            <video
-              key={wallpaper}
-              className={styles.wallpaperVideo}
-              src={WALLPAPERS[wallpaper].video}
-              poster={WALLPAPERS[wallpaper].poster}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-            />
-          ) : (
-            <img
-              className={styles.wallpaperVideo}
-              src={WALLPAPERS[wallpaper].poster}
-              alt=""
-            />
-          )}
-          <div className={styles.wallpaperScrim} />
+          <img
+            className={styles.wallpaperVideo}
+            src={WALLPAPERS[wallpaper].image}
+            alt=""
+          />
         </div>
       ) : (
         <svg
