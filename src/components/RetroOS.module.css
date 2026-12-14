@@ -17,6 +17,36 @@
   z-index: 0;
 }
 
+.wallpaperVideoWrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wallpaperVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.wallpaperScrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 44%,
+    rgba(6, 12, 20, 0.14) 0%,
+    rgba(6, 12, 20, 0.36) 100%
+  );
+}
+
 .rocketFloat {
   animation: rocketHover 6s ease-in-out infinite;
   transform-origin: 1205px 340px;
