@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion, useDragControls, useMotionValue } from "framer-motion";
 import {
   Folder,
@@ -34,6 +35,8 @@ import {
   XCircle,
 } from "lucide-react";
 import styles from "./RetroOS.module.css";
+
+const Hero3DText = dynamic(() => import("./Hero3DText"), { ssr: false });
 
 type AppId = "explorer" | "about" | "resume" | "contact" | "settings";
 type ExplorerRoute = "projects" | "wing" | "datacenter" | "drone";
@@ -788,22 +791,18 @@ export default function RetroOS() {
         ))}
       </motion.nav>
 
-      {/* Clean Desktop Greeting when all windows are closed/minimized */}
+      {/* Interactive 3D WebGL Desktop Hero when all windows are closed/minimized */}
       <AnimatePresence>
         {!anyVisibleWindow && (
           <motion.section
             key={`hero-${refreshTick}`}
             className={styles.desktopHero}
-            initial={{ opacity: 0, y: 16, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.96 }}
-            transition={{ type: "spring", stiffness: 280, damping: 24 }}
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
           >
-            <span className={styles.desktopHeroEyebrow}>Hi, I&apos;m</span>
-            <h1 className={styles.desktopHeroTitle}>Aman Bangre</h1>
-            <p className={styles.desktopHeroSub}>
-              Mechanical Engineer · CAD, CFD &amp; Thermal Systems
-            </p>
+            <Hero3DText accentHex={currentAccent.hex} />
           </motion.section>
         )}
       </AnimatePresence>
