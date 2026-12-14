@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useDragControls } from "framer-motion";
+import { AnimatePresence, motion, useDragControls, useMotionValue } from "framer-motion";
 import {
   Folder,
   FolderOpen,
@@ -83,6 +83,7 @@ const WALLPAPERS: Record<WallpaperId, { name: string; bg: string }> = {
 };
 
 const ACCENTS = [
+  { name: "Light Blue", hex: "#5CE1FF", ink: "#0b141c" },
   { name: "Orange", hex: "#d1532b", ink: "#faf4e6" },
   { name: "Blue", hex: "#00C2FF", ink: "#10161d" },
   { name: "Lime", hex: "#C8FF00", ink: "#161a12" },
@@ -284,6 +285,22 @@ function DraggableWindow({
   children: React.ReactNode;
 }) {
   const dragControls = useDragControls();
+  const dragX = useMotionValue(0);
+  const dragY = useMotionValue(0);
+  const savedOffset = useRef({ x: 0, y: 0 });
+  const prevMax = useRef(win.isMaximized);
+
+  useEffect(() => {
+    if (win.isMaximized && !prevMax.current) {
+      savedOffset.current = { x: dragX.get(), y: dragY.get() };
+      dragX.set(0);
+      dragY.set(0);
+    } else if (!win.isMaximized && prevMax.current) {
+      dragX.set(savedOffset.current.x);
+      dragY.set(savedOffset.current.y);
+    }
+    prevMax.current = win.isMaximized;
+  }, [win.isMaximized, dragX, dragY]);
 
   return (
     <motion.div
@@ -296,16 +313,30 @@ function DraggableWindow({
       className={`${styles.osWindow} ${isFocused ? styles.osWindowFocused : ""} ${
         win.isMaximized ? styles.osWindowMax : ""
       }`}
-      style={{
-        left: win.initialPos.x,
-        top: win.initialPos.y,
-        width: win.size.w,
-        height: win.size.h,
-        zIndex: win.zIndex,
-      }}
-      initial={{ opacity: 0, scale: 0.92, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.9, y: 18 }}
+      style={
+        win.isMaximized
+          ? {
+              left: 0,
+              top: 0,
+              width: "100%",
+              height: "100%",
+              zIndex: win.zIndex,
+              x: dragX,
+              y: dragY,
+            }
+          : {
+              left: win.initialPos.x,
+              top: win.initialPos.y,
+              width: win.size.w,
+              height: win.size.h,
+              zIndex: win.zIndex,
+              x: dragX,
+              y: dragY,
+            }
+      }
+      initial={{ opacity: 0, scale: 0.94 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.92 }}
       transition={{ type: "spring", stiffness: 340, damping: 28 }}
       role="dialog"
       aria-label={win.title}
@@ -370,8 +401,8 @@ export default function RetroOS() {
   const [mediaIdx, setMediaIdx] = useState(0);
 
   // Customization state
-  const [themeMode, setThemeMode] = useState<ThemeMode>("warm");
-  const [wallpaper, setWallpaper] = useState<WallpaperId>("retro");
+  const [themeMode, setThemeMode] = useState<ThemeMode>("dark");
+  const [wallpaper, setWallpaper] = useState<WallpaperId>("orbit");
   const [accentIdx, setAccentIdx] = useState(0);
   const [motionEnabled, setMotionEnabled] = useState(true);
   const [grainEnabled, setGrainEnabled] = useState(true);
@@ -709,10 +740,11 @@ export default function RetroOS() {
             exit={{ opacity: 0, y: -10, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 280, damping: 24 }}
           >
-            <h1 className={styles.desktopHeroTitle}>
-              HIIIII!!!
-              <span className={styles.desktopHeroSecond}>ITS AMAN HERE !!</span>
-            </h1>
+            <span className={styles.desktopHeroEyebrow}>Hi, I&apos;m</span>
+            <h1 className={styles.desktopHeroTitle}>Aman Bangre</h1>
+            <p className={styles.desktopHeroSub}>
+              Mechanical Engineer · CAD, CFD &amp; Thermal Systems
+            </p>
           </motion.section>
         )}
       </AnimatePresence>

@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
-import { Shrikhand, Patrick_Hand, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Shrikhand,
+  Patrick_Hand,
+  Plus_Jakarta_Sans,
+  Bricolage_Grotesque,
+} from "next/font/google";
 import "@/styles/globals.css";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const shrikhand = Shrikhand({
   subsets: ["latin"],
@@ -37,7 +49,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${shrikhand.variable} ${patrickHand.variable} ${plusJakarta.variable}`}
+      className={`${bricolage.variable} ${shrikhand.variable} ${patrickHand.variable} ${plusJakarta.variable}`}
     >
       <body>{children}</body>
     </html>
