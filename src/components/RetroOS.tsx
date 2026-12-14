@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { AnimatePresence, motion, useDragControls, useMotionValue } from "framer-motion";
 import {
   Folder,
@@ -36,11 +35,9 @@ import {
 } from "lucide-react";
 import styles from "./RetroOS.module.css";
 
-const Hero3DText = dynamic(() => import("./Hero3DText"), { ssr: false });
-
 type AppId = "explorer" | "about" | "resume" | "contact" | "settings";
 type ExplorerRoute = "projects" | "wing" | "datacenter" | "drone";
-type WallpaperId = "totoro" | "retro" | "orbit" | "sunset";
+type WallpaperId = "sunset" | "retro" | "orbit";
 type ThemeMode = "warm" | "bright" | "dark";
 
 interface WindowState {
@@ -70,14 +67,10 @@ interface ProjectData {
   media: ProjectMedia[];
 }
 
-const WALLPAPERS: Record<
-  WallpaperId,
-  { name: string; bg: string; image?: string }
-> = {
-  totoro: {
-    name: "Totoro",
-    bg: "#2b7eb3",
-    image: "/wallpapers/totoro.jpg",
+const WALLPAPERS: Record<WallpaperId, { name: string; bg: string }> = {
+  sunset: {
+    name: "Sunset",
+    bg: "linear-gradient(180deg, #2f3b5c 0%, #7d4455 55%, #c76942 100%)",
   },
   retro: {
     name: "Sky",
@@ -86,10 +79,6 @@ const WALLPAPERS: Record<
   orbit: {
     name: "Night",
     bg: "linear-gradient(180deg, #0b1624 0%, #13283d 60%, #18344d 100%)",
-  },
-  sunset: {
-    name: "Sunset",
-    bg: "linear-gradient(180deg, #2f3b5c 0%, #7d4455 55%, #c76942 100%)",
   },
 };
 
@@ -413,7 +402,7 @@ export default function RetroOS() {
 
   // Customization state
   const [themeMode, setThemeMode] = useState<ThemeMode>("dark");
-  const [wallpaper, setWallpaper] = useState<WallpaperId>("totoro");
+  const [wallpaper, setWallpaper] = useState<WallpaperId>("sunset");
   const [accentIdx, setAccentIdx] = useState(0);
   const [motionEnabled, setMotionEnabled] = useState(true);
   const [grainEnabled, setGrainEnabled] = useState(true);
@@ -632,87 +621,77 @@ export default function RetroOS() {
         )}
       </AnimatePresence>
 
-      {/* Image Wallpaper or Retro-Futuristic SVG Wallpaper */}
-      {WALLPAPERS[wallpaper].image ? (
-        <div className={styles.wallpaperVideoWrap} aria-hidden="true">
-          <img
-            className={styles.wallpaperVideo}
-            src={WALLPAPERS[wallpaper].image}
-            alt=""
-          />
-        </div>
-      ) : (
-        <svg
-          className={styles.wallpaperSvg}
-          viewBox="0 0 1440 900"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
+      {/* Retro-Futuristic Space-Age Wallpaper */}
+      <svg
+        className={styles.wallpaperSvg}
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <ellipse
+          cx="720"
+          cy="430"
+          rx="760"
+          ry="290"
+          transform="rotate(-14 720 430)"
+          fill="none"
+          stroke="#f5ecd7"
+          strokeWidth="2.5"
+          strokeOpacity="0.65"
+        />
+
+        {/* Moon */}
+        <circle cx="1090" cy="185" r="52" fill="#f5ecd7" fillOpacity="0.86" />
+        <circle cx="1076" cy="172" r="14" fill="#d9ccb0" fillOpacity="0.45" />
+        <circle cx="1108" cy="204" r="9" fill="#d9ccb0" fillOpacity="0.45" />
+
+        {/* Starbursts */}
+        <g
+          className={motionEnabled ? styles.starTwinkle : undefined}
+          transform="translate(260, 210)"
+          fill="#f5ecd7"
         >
-          <ellipse
-            cx="720"
-            cy="430"
-            rx="760"
-            ry="290"
-            transform="rotate(-14 720 430)"
-            fill="none"
-            stroke="#f5ecd7"
-            strokeWidth="2.5"
-            strokeOpacity="0.65"
+          <path d="M0,-58 L7,-7 L58,0 L7,7 L0,58 L-7,7 L-58,0 L-7,-7 Z" />
+          <path
+            d="M0,-34 L5,-5 L34,0 L5,5 L0,34 L-5,5 L-34,0 L-5,-5 Z"
+            transform="rotate(45)"
           />
+        </g>
+        <g
+          className={motionEnabled ? styles.starTwinkleDelay : undefined}
+          transform="translate(1310, 520)"
+          fill="#f5ecd7"
+        >
+          <path d="M0,-42 L5,-5 L42,0 L5,5 L0,42 L-5,5 L-42,0 L-5,-5 Z" />
+          <path
+            d="M0,-24 L4,-4 L24,0 L4,4 L0,24 L-4,4 L-24,0 L-4,-4 Z"
+            transform="rotate(45)"
+          />
+        </g>
 
-          {/* Moon */}
-          <circle cx="1090" cy="185" r="52" fill="#f5ecd7" fillOpacity="0.86" />
-          <circle cx="1076" cy="172" r="14" fill="#d9ccb0" fillOpacity="0.45" />
-          <circle cx="1108" cy="204" r="9" fill="#d9ccb0" fillOpacity="0.45" />
+        {/* Retro Horizon Bands */}
+        <path d="M-60,730 Q360,620 820,860 L-60,920 Z" fill="#f5ecd7" />
+        <path d="M-60,775 Q360,670 760,910 L-60,930 Z" fill="#e5a93c" />
+        <path d="M-60,820 Q340,720 690,930 L-60,930 Z" fill="#d1532b" />
+        <path d="M-60,865 Q300,780 600,930 L-60,930 Z" fill="#537b6d" />
 
-          {/* Starbursts */}
-          <g
-            className={motionEnabled ? styles.starTwinkle : undefined}
-            transform="translate(260, 210)"
-            fill="#f5ecd7"
-          >
-            <path d="M0,-58 L7,-7 L58,0 L7,7 L0,58 L-7,7 L-58,0 L-7,-7 Z" />
-            <path
-              d="M0,-34 L5,-5 L34,0 L5,5 L0,34 L-5,5 L-34,0 L-5,-5 Z"
-              transform="rotate(45)"
-            />
+        <path d="M920,920 Q1180,680 1500,720 L1500,920 Z" fill="#d1532b" />
+        <path d="M990,920 Q1220,730 1500,765 L1500,920 Z" fill="#e5a93c" />
+        <path d="M1070,920 Q1260,785 1500,815 L1500,920 Z" fill="#537b6d" />
+
+        {/* Retro Rocket */}
+        <g className={motionEnabled ? styles.rocketFloat : undefined}>
+          <path d="M1195,390 L980,910 L1085,910 Z" fill="#f5ecd7" fillOpacity="0.9" />
+          <path d="M1195,390 L1020,910 L1055,910 Z" fill="#e5a93c" fillOpacity="0.72" />
+          <g transform="translate(1205, 340) rotate(18)">
+            <path d="M0,-62 C18,-35 20,10 14,36 L-14,36 C-20,10 -18,-35 0,-62 Z" fill="#f5ecd7" />
+            <path d="M0,-62 C8,-45 12,-32 13,-24 L-13,-24 C-12,-32 -8,-45 0,-62 Z" fill="#d1532b" />
+            <path d="M-15,12 L-30,42 L-12,34 Z" fill="#d1532b" />
+            <path d="M15,12 L30,42 L12,34 Z" fill="#d1532b" />
+            <circle cx="0" cy="-4" r="7" fill="#242220" />
           </g>
-          <g
-            className={motionEnabled ? styles.starTwinkleDelay : undefined}
-            transform="translate(1310, 520)"
-            fill="#f5ecd7"
-          >
-            <path d="M0,-42 L5,-5 L42,0 L5,5 L0,42 L-5,5 L-42,0 L-5,-5 Z" />
-            <path
-              d="M0,-24 L4,-4 L24,0 L4,4 L0,24 L-4,4 L-24,0 L-4,-4 Z"
-              transform="rotate(45)"
-            />
-          </g>
-
-          {/* Retro Horizon Bands */}
-          <path d="M-60,730 Q360,620 820,860 L-60,920 Z" fill="#f5ecd7" />
-          <path d="M-60,775 Q360,670 760,910 L-60,930 Z" fill="#e5a93c" />
-          <path d="M-60,820 Q340,720 690,930 L-60,930 Z" fill="#d1532b" />
-          <path d="M-60,865 Q300,780 600,930 L-60,930 Z" fill="#537b6d" />
-
-          <path d="M920,920 Q1180,680 1500,720 L1500,920 Z" fill="#d1532b" />
-          <path d="M990,920 Q1220,730 1500,765 L1500,920 Z" fill="#e5a93c" />
-          <path d="M1070,920 Q1260,785 1500,815 L1500,920 Z" fill="#537b6d" />
-
-          {/* Retro Rocket */}
-          <g className={motionEnabled ? styles.rocketFloat : undefined}>
-            <path d="M1195,390 L980,910 L1085,910 Z" fill="#f5ecd7" fillOpacity="0.9" />
-            <path d="M1195,390 L1020,910 L1055,910 Z" fill="#e5a93c" fillOpacity="0.72" />
-            <g transform="translate(1205, 340) rotate(18)">
-              <path d="M0,-62 C18,-35 20,10 14,36 L-14,36 C-20,10 -18,-35 0,-62 Z" fill="#f5ecd7" />
-              <path d="M0,-62 C8,-45 12,-32 13,-24 L-13,-24 C-12,-32 -8,-45 0,-62 Z" fill="#d1532b" />
-              <path d="M-15,12 L-30,42 L-12,34 Z" fill="#d1532b" />
-              <path d="M15,12 L30,42 L12,34 Z" fill="#d1532b" />
-              <circle cx="0" cy="-4" r="7" fill="#242220" />
-            </g>
-          </g>
-        </svg>
-      )}
+        </g>
+      </svg>
 
       {/* Left Desktop Shortcuts */}
       <motion.nav
@@ -750,18 +729,21 @@ export default function RetroOS() {
         ))}
       </motion.nav>
 
-      {/* Interactive 3D WebGL Desktop Hero when all windows are closed/minimized */}
+      {/* Clean 2D Desktop Hero when all windows are closed/minimized */}
       <AnimatePresence>
         {!anyVisibleWindow && (
           <motion.section
             key={`hero-${refreshTick}`}
             className={styles.desktopHero}
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 14, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.97 }}
+            transition={{ type: "spring", stiffness: 280, damping: 24 }}
           >
-            <Hero3DText accentHex={currentAccent.hex} />
+            <h1 className={styles.desktopHeroTitle}>
+              Hii
+              <span className={styles.desktopHeroSecond}>Its Aman Here</span>
+            </h1>
           </motion.section>
         )}
       </AnimatePresence>
