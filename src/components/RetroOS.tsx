@@ -182,6 +182,7 @@ const PROJECTS: Record<"wing" | "datacenter" | "drone", ProjectData> = {
     media: [
       { type: "video", src: "/showcase/dc-vel.mp4", label: "Velocity Animation" },
       { type: "video", src: "/showcase/dc-temp.mp4", label: "Thermal Animation" },
+      { type: "image", src: "/showcase/dc-cad.jpg", label: "3D CAD Model" },
       { type: "image", src: "/showcase/dc-hero.png", label: "CFD Overview" },
       { type: "image", src: "/showcase/dc-temp.png", label: "Temperature Plot" },
       { type: "image", src: "/showcase/dc-vel.png", label: "Velocity Plot" },
